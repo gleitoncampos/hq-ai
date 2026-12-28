@@ -1,0 +1,216 @@
+[
+ [
+  "Bash",
+  {
+   "command": "cat ./.env"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat  .ENV"
+  },
+  "deny"
+ ],
+ [
+  "Read",
+  {
+   "file_path": "config/x.pem"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "grep K .env.local"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat .env.example"
+  },
+  null
+ ],
+ [
+  "Read",
+  {
+   "file_path": "/home/u/proj/.env"
+  },
+  "deny"
+ ],
+ [
+  "Read",
+  {
+   "file_path": "prod.env"
+  },
+  "deny"
+ ],
+ [
+  "Read",
+  {
+   "file_path": ".env.example"
+  },
+  null
+ ],
+ [
+  "Read",
+  {
+   "file_path": "src/app.py"
+  },
+  null
+ ],
+ [
+  "Edit",
+  {
+   "file_path": "certs/server.KEY"
+  },
+  "deny"
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "path": ".env.production"
+  },
+  "deny"
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "path": "src"
+  },
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "less ~/.ssh/id_rsa"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "source .env && npm start"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": ". ./.env"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "head -n1 \"config/.env.local\""
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "ls -la"
+  },
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "git status && echo ok"
+  },
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "cp .env.example .env"
+  },
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "tail x.log;cat secrets/db.pem"
+  },
+  "deny"
+ ],
+ [
+  "Read",
+  {},
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat<.env"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat < .env.local"
+  },
+  "deny"
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "glob": ".env*"
+  },
+  "deny"
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "glob": "**/.env*"
+  },
+  "deny"
+ ],
+ [
+  "Read",
+  {
+   "file_path": ".envrc"
+  },
+  "deny"
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat .envrc"
+  },
+  "deny"
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "glob": "*.py"
+  },
+  null
+ ],
+ [
+  "Grep",
+  {
+   "pattern": "TOKEN",
+   "glob": ".env.example"
+  },
+  null
+ ],
+ [
+  "Bash",
+  {
+   "command": "cat<.env.example"
+  },
+  null
+ ]
+]

@@ -1,0 +1,123 @@
+{
+  "brainstorming": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/brainstorming",
+    "licenca": "MIT"
+  },
+  "dispatching-parallel-agents": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/dispatching-parallel-agents",
+    "licenca": "MIT"
+  },
+  "finishing-a-development-branch": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/finishing-a-development-branch",
+    "licenca": "MIT"
+  },
+  "receiving-code-review": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/receiving-code-review",
+    "licenca": "MIT"
+  },
+  "requesting-code-review": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/requesting-code-review",
+    "licenca": "MIT"
+  },
+  "subagent-driven-development": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/subagent-driven-development",
+    "licenca": "MIT"
+  },
+  "systematic-debugging": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/systematic-debugging",
+    "licenca": "MIT"
+  },
+  "test-driven-development": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/test-driven-development",
+    "licenca": "MIT"
+  },
+  "using-git-worktrees": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/using-git-worktrees",
+    "licenca": "MIT"
+  },
+  "verification-before-completion": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/verification-before-completion",
+    "licenca": "MIT"
+  },
+  "writing-plans": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/writing-plans",
+    "licenca": "MIT"
+  },
+  "writing-skills": {
+    "repo": "obra/superpowers",
+    "caminho": "skills/writing-skills",
+    "licenca": "MIT"
+  },
+  "caveman": {
+    "repo": "JuliusBrussee/caveman",
+    "caminho": "skills/caveman",
+    "licenca": "Apache-2.0"
+  },
+  "accessibility": {
+    "repo": "addyosmani/web-quality-skills",
+    "caminho": "skills/accessibility",
+    "licenca": "MIT"
+  },
+  "frontend-ui-engineering": {
+    "repo": "addyosmani/agent-skills",
+    "caminho": "skills/frontend-ui-engineering",
+    "licenca": "MIT"
+  },
+  "documentation-and-adrs": {
+    "repo": "addyosmani/agent-skills",
+    "caminho": "skills/documentation-and-adrs",
+    "licenca": "MIT"
+  },
+  "code-review-and-quality": {
+    "repo": "addyosmani/agent-skills",
+    "caminho": "skills/code-review-and-quality",
+    "licenca": "MIT"
+  },
+  "react-testing": {
+    "repo": "affaan-m/ECC",
+    "caminho": "skills/react-testing",
+    "licenca": "MIT"
+  },
+  "terraform-skill": {
+    "repo": "antonbabenko/terraform-skill",
+    "caminho": "skills/terraform-skill",
+    "licenca": "Apache-2.0"
+  },
+  "design-critique": {
+    "repo": "anthropics/knowledge-work-plugins",
+    "caminho": "design/skills/design-critique",
+    "licenca": "Apache-2.0"
+  },
+  "write-spec": {
+    "repo": "anthropics/knowledge-work-plugins",
+    "caminho": "product-management/skills/write-spec",
+    "licenca": "Apache-2.0"
+  },
+  "design-handoff": {
+    "repo": "anthropics/knowledge-work-plugins",
+    "caminho": "design/skills/design-handoff",
+    "licenca": "Apache-2.0"
+  },
+  "ux-copy": {
+    "repo": "anthropics/knowledge-work-plugins",
+    "caminho": "design/skills/ux-copy",
+    "licenca": "Apache-2.0"
+  },
+  "istqb-test-design-techniques": {
+    "repo": "PramodDutta/qaskills",
+    "caminho": "seed-skills/istqb-test-design-techniques",
+    "licenca": "MIT",
+    "full_depth": true
+  }
+}
