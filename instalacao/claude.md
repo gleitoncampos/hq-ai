@@ -1,9 +1,9 @@
 # Claude Code
 
-Status: parcial (2026-12-28, Claude Code 2.1.358) — a instalação pelo marketplace não foi testada. Por `--plugin-dir`: `scripts/smoke.sh claude` 4/4 com os 19 agentes; `scripts/smoke_guardas.sh` 3/3 (segredo, nativo e topologia negados pelo hook) e `scripts/smoke_dominios.sh` 4/4 antes da volta do `modok`. Medidos com as skills de terceiro ligadas como skills de projeto por symlink; à parte, uma sonda com `--setting-sources user` e `--plugin-dir` mostrou o preload `skills:` de um agente de plugin (`war-machine`) trazendo `terraform-skill` e `caveman` de `~/.claude/skills`.
+Status: testado em 2026-12-28 (Claude Code 2.1.358). Instalado pelo marketplace local em escopo de usuário: 19 agentes na lista, skill própria e sob demanda carregam, `iron-man` despacha `war-machine`, e o hook nega leitura de `.env`, `general-purpose` e alvo fora da topologia. Os smokes de `scripts/` usam `--plugin-dir` e foram medidos com as skills de terceiro ligadas como skills de projeto por symlink; à parte, uma sonda com `--setting-sources user` e `--plugin-dir` mostrou o preload `skills:` de um agente de plugin (`war-machine`) trazendo `terraform-skill` e `caveman` de `~/.claude/skills`.
 
 1. Gerar: `python3 scripts/gerar.py --runtime claude --saida dist/claude`. Se faltar dependência, nada é gerado: rode os comandos `npx skills add` que ele listar e repita (ver "Dependências" no README).
-2. Instalar o marketplace local:
+2. Instalar o marketplace local (o Claude lê os plugins direto de `dist/claude`: não apague a pasta depois):
    `claude plugin marketplace add ./dist/claude`
    `claude plugin install stanlee-nucleo@stanlee` e depois cada `stanlee-<dominio>@stanlee` que quiser (todos dependem do `stanlee-nucleo`).
    Para testar sem instalar: `claude --plugin-dir dist/claude/stanlee-nucleo --plugin-dir dist/claude/stanlee-infra ...`
