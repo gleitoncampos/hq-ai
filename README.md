@@ -2,7 +2,7 @@
 
 Este é o StanLee; o repositório se chama `hq-ai`.
 
-Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 51 agentes, divididos em 11 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
+Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 19 agentes, divididos em 4 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
 
 - `agentes/<dominio>/<nome>.md`: definição neutra de cada agente (ver `ESQUEMA.md`).
 - `skills/<skill>/SKILL.md`: skills próprias no padrão Agent Skills (ver `ORIGENS.md`).
@@ -33,7 +33,6 @@ No Kiro, cada agente leva um resource `skill://~/.agents/skills/<s>/SKILL.md` pa
 | skill | repo | licença | flags extras |
 |---|---|---|---|
 | `brainstorming` | obra/superpowers | MIT | — |
-| `dispatching-parallel-agents` | obra/superpowers | MIT | — |
 | `finishing-a-development-branch` | obra/superpowers | MIT | — |
 | `receiving-code-review` | obra/superpowers | MIT | — |
 | `requesting-code-review` | obra/superpowers | MIT | — |
@@ -43,7 +42,6 @@ No Kiro, cada agente leva um resource `skill://~/.agents/skills/<s>/SKILL.md` pa
 | `using-git-worktrees` | obra/superpowers | MIT | — |
 | `verification-before-completion` | obra/superpowers | MIT | — |
 | `writing-plans` | obra/superpowers | MIT | — |
-| `writing-skills` | obra/superpowers | MIT | — |
 | `caveman` | JuliusBrussee/caveman | Apache-2.0 | — |
 | `accessibility` | addyosmani/web-quality-skills | MIT | — |
 | `frontend-ui-engineering` | addyosmani/agent-skills | MIT | — |
@@ -51,10 +49,6 @@ No Kiro, cada agente leva um resource `skill://~/.agents/skills/<s>/SKILL.md` pa
 | `code-review-and-quality` | addyosmani/agent-skills | MIT | — |
 | `react-testing` | affaan-m/ECC | MIT | — |
 | `terraform-skill` | antonbabenko/terraform-skill | Apache-2.0 | — |
-| `design-critique` | anthropics/knowledge-work-plugins | Apache-2.0 | — |
-| `write-spec` | anthropics/knowledge-work-plugins | Apache-2.0 | — |
-| `design-handoff` | anthropics/knowledge-work-plugins | Apache-2.0 | — |
-| `ux-copy` | anthropics/knowledge-work-plugins | Apache-2.0 | — |
 | `istqb-test-design-techniques` | PramodDutta/qaskills | MIT | `--full-depth` |
 
 ## Agentes
@@ -63,7 +57,6 @@ Cada agente tem nome de personagem Marvel; a função está na `descricao`.
 
 | agente | domínio | função |
 |---|---|---|
-| professor-x | dados | dados |
 | mister-fantastic | dev | backend |
 | scarlet-witch | dev | frontend |
 | she-hulk | dev | teste-frontend |
@@ -77,46 +70,15 @@ Cada agente tem nome de personagem Marvel; a função está na `descricao`.
 | ultron | infra | rede |
 | war-machine | infra | iac |
 | watcher | infra | observabilidade |
-| jack-kirby | manutencao | gate-pr |
-| stan-lee | manutencao | definicoes |
-| dazzler | marketing | eventos |
-| jonah-jameson | marketing | conteudo |
-| kingpin | marketing | midia-paga |
-| ms-marvel | marketing | redes-sociais |
-| mysterio | marketing | marketing |
-| nebula | marketing | metricas-marketing |
-| robbie-robertson | marketing | revisao-marketing |
-| alicia-masters | nucleo | html |
-| betty-brant | nucleo | publicacao |
 | howard-the-duck | nucleo | custo |
 | legion | nucleo | memoria |
-| madame-web | nucleo | oraculo |
 | modok | nucleo | medicao |
-| kitty-pryde | operacoes | base-conhecimento |
-| machine-man | operacoes | fluxo-suporte |
-| mantis | operacoes | atendimento |
-| maria-hill | operacoes | operacoes |
-| mephisto | operacoes | saude-carteira |
-| pepper-potts | operacoes | implantacao |
-| miss-minutes | organizacao | agenda |
-| phil-coulson | organizacao | tarefas |
-| invisible-woman | privacidade | privacidade |
-| amadeus-cho | produto | analise-dados |
-| cerebro | produto | telemetria |
-| crystal | produto | design-visual |
-| cyclops | produto | requisitos |
-| echo | produto | acessibilidade |
-| gambit | produto | mercado |
-| karen-page | produto | doc-produto |
-| nightcrawler | produto | fluxos |
-| silver-surfer | produto | revisao-design |
-| storm | produto | produto |
 | jessica-jones | qualidade | causa-raiz |
 | living-tribunal | qualidade | qualidade |
 | taskmaster | qualidade | plano-testes |
 
 ## Aviso
 
-StanLee é um projeto pessoal, não oficial, sem afiliação, endosso ou patrocínio da Marvel Entertainment ou da The Walt Disney Company. Nomes de personagens são marcas de seus titulares e aparecem só como identificadores de agente. Os agentes `stan-lee` e `jack-kirby` homenageiam os criadores, sem vínculo com seus espólios.
+StanLee é um projeto pessoal, não oficial, sem afiliação, endosso ou patrocínio da Marvel Entertainment ou da The Walt Disney Company. Nomes de personagens são marcas de seus titulares e aparecem só como identificadores de agente.
 
 Licença: MIT (ver `LICENSE`).

@@ -8,27 +8,16 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import esquema  # noqa: E402
 
 NOMES = {
-    "echo", "miss-minutes", "amadeus-cho", "kitty-pryde",
-    "jessica-jones", "karen-page", "wong", "pepper-potts",
-    "iron-man", "modok", "legion", "kingpin",
-    "watcher", "invisible-woman", "betty-brant", "living-tribunal",
-    "ultron", "silver-surfer", "robbie-robertson", "mephisto",
-    "cerebro", "stan-lee", "nebula", "maria-hill",
-    "ms-marvel", "phil-coulson", "mantis", "mister-fantastic",
-    "ant-man", "jonah-jameson", "howard-the-duck", "crystal",
-    "machine-man", "scarlet-witch", "jack-kirby", "colossus",
-    "alicia-masters", "war-machine", "black-widow", "bishop", "mysterio",
-    "gambit", "madame-web", "taskmaster", "storm",
-    "she-hulk", "shuri", "professor-x", "dazzler",
-    "nightcrawler", "cyclops",
+    "modok",
+    "ant-man", "bishop", "black-widow", "colossus",
+    "howard-the-duck", "iron-man", "jessica-jones", "legion",
+    "living-tribunal", "mister-fantastic", "scarlet-witch", "she-hulk",
+    "shuri", "taskmaster", "ultron", "war-machine",
+    "watcher", "wong",
 }
 PREFIXO_PLUGIN = re.compile(r"\b[a-z]+-[a-z]+:[a-z-]+\b")
 NIVEIS_RODADA2 = {
-    "bishop": "forte", "robbie-robertson": "forte",
-    "silver-surfer": "forte", "echo": "forte",
-    "howard-the-duck": "rapido", "betty-brant": "rapido", "miss-minutes": "rapido",
-    "shuri": "rapido", "dazzler": "rapido",
-    "she-hulk": "medio", "stan-lee": "forte",
+    "bishop": "forte", "howard-the-duck": "rapido", "shuri": "rapido", "she-hulk": "medio",
 }
 
 
@@ -36,10 +25,10 @@ class TestAgentes(unittest.TestCase):
     def setUp(self):
         self.agentes = esquema.carregar_todos(RAIZ / "agentes")
 
-    def test_51_agentes(self):
+    def test_19_agentes(self):
         nomes = [a.nome for a in self.agentes]
-        self.assertEqual(len(nomes), 51)
-        self.assertEqual(len(set(nomes)), 51)
+        self.assertEqual(len(nomes), 19)
+        self.assertEqual(len(set(nomes)), 19)
         self.assertEqual(set(nomes), NOMES)
 
     def test_esquema_todos(self):

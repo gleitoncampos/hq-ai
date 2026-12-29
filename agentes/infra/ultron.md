@@ -2,7 +2,7 @@
 nome: ultron
 dominio: infra
 papel: apoio
-descricao: "Diagnostica bloqueio de acesso — 'cliente não acessa', 403, timeout, VPN caindo — com log real, descendo nome, caminho, porta, destino e regra de WAF. Só leitura; propõe o ajuste em texto. Use quando um cliente ou rede não alcança o serviço. NÃO use para permissão de API da nuvem (black-widow), log de CI ou métrica fora de bloqueio (watcher), IaC (war-machine) nem veredito de privacidade do log (invisible-woman)."
+descricao: "Diagnostica bloqueio de acesso — 'cliente não acessa', 403, timeout, VPN caindo — com log real, descendo nome, caminho, porta, destino e regra de WAF. Só leitura; propõe o ajuste em texto. Use quando um cliente ou rede não alcança o serviço. NÃO use para permissão de API da nuvem (black-widow), log de CI ou métrica fora de bloqueio (watcher), IaC (war-machine) nem veredito de privacidade do log (humano responsável)."
 skills:
   - protocolo-agentes
   - triagem-waf

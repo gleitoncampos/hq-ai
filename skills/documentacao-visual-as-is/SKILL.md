@@ -1,6 +1,6 @@
 ---
 name: documentacao-visual-as-is
-description: Use quando pedirem "documentar o sistema atual", "levantar o AS-IS", "printar todos os estados antes de redesenhar" ou qualquer auditoria visual do comportamento atual com acesso ao código-fonte local e capacidade de rodar o sistema. NÃO use para screenshot de sistema de terceiro sem código-fonte nem controle de estado, para organizar screenshots já capturados (isso é `organizacao-pre-design`) nem para decidir o que redesenhar a partir do material.
+description: Use quando pedirem "documentar o sistema atual", "levantar o AS-IS", "printar todos os estados antes de redesenhar" ou qualquer auditoria visual do comportamento atual com acesso ao código-fonte local e capacidade de rodar o sistema. NÃO use para screenshot de sistema de terceiro sem código-fonte nem controle de estado, para organizar screenshots já capturados nem para decidir o que redesenhar a partir do material.
 ---
 
 # Documentação Visual AS-IS

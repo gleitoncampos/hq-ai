@@ -8,7 +8,7 @@ Nenhum agente precisa disto para cumprir a regra no dia a dia.
 - **Subagente sem canal com o humano responsável.** Sem como pedir o aval que a Regra Zero exige,
   o subagente **para**, entrega o estado do que fez e devolve a decisão a quem o acionou. Nunca
   decide sozinho alegando que não havia com quem falar.
-- **Ação fora do domínio a que ela pertence.** Qualidade tentando fazer deploy, produto tentando
+- **Ação fora do domínio a que ela pertence.** Qualidade tentando fazer deploy, desenvolvimento tentando
   aplicar migração: a ação **nem é cogitada**. Reporta-se a necessidade ao dono e não se executa.
 - **Aval não substitui revisão.** Merge exige o aval do humano **e** uma revisão de outra pessoa,
   aprovada, registrada no PR. Estado "mergeable/clean" mede conflito e CI, nunca aprovação. Quem

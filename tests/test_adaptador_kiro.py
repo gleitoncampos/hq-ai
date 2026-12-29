@@ -26,9 +26,9 @@ class TestAdaptadorKiro(unittest.TestCase):
         kiro.gerar(cls.agentes, RAIZ / "skills", cls.saida)
         cls.dir = cls.saida / ".kiro/agents"
 
-    def test_51_json_com_prompt(self):
+    def test_19_json_com_prompt(self):
         arquivos = list(self.dir.glob("*.json"))
-        self.assertEqual(len(arquivos), 51)
+        self.assertEqual(len(arquivos), 19)
         for p in arquivos:
             d = json.loads(p.read_text())
             self.assertEqual(d["name"], p.stem)

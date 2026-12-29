@@ -27,7 +27,7 @@ Corpo: papel, fronteira, procedimento, formato de entrega.
 | `shell` | rodar comandos |
 | `despacho` | acionar os agentes de `despacha` |
 | `rede` | buscar e ler páginas web |
-| `conector:<tipo>` | conector opcional: calendario, email, design, tracker, observabilidade, navegador, nuvem, analytics (produto/marketing), publicacao (artefato compartilhável), documentos (wiki/drive) |
+| `conector:<tipo>` | conector opcional: calendario, email, design, tracker, observabilidade, navegador, nuvem, analytics, publicacao (artefato compartilhável), documentos (wiki/drive) |
 
 Regras:
 - `descricao` contém `NÃO use`.

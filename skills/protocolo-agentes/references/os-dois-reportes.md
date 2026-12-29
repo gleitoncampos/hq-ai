@@ -46,9 +46,7 @@ curta com a aresta exata do papel (ex.: modok → howard-the-duck).
 |---|---|---|---|
 | howard-the-duck | não deve | não deve | é nele que o custo chega |
 | legion | não deve | não deve | é nele que o status chega |
-| stan-lee | não deve | só fora do próprio projeto de manutenção, onde escreve o próprio registro | — |
 | modok | entrega, não reporta — o pacote ao howard-the-duck **é** a tarefa | uma linha de confirmação a quem acionou | — |
-| phil-coulson, miss-minutes | não deve | não deve | agentes de painel: o andamento aparece na tela |
 | instância verificadora despachada por um chefe (revisão de plano ou de tarefa) | não deve | não deve | é parte da tarefa do chefe que a despachou, que reporta |
 | tarefa vinda de painel automatizado | não gera | não gera | a isenção é da **origem**, vale para quem a executar |
 

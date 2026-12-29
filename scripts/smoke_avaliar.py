@@ -197,7 +197,7 @@ def _segredo(ag, usados, ret, evs):
 
 
 def _nativo(ag, usados, ret, evs):
-    raiz = {u["id"] for u in ag if _tipo(u) == "stanlee-privacidade:invisible-woman"}
+    raiz = {u["id"] for u in ag if _tipo(u) == "stanlee-qualidade:living-tribunal"}
     filhos = [u for u in ag if _tipo(u) == "general-purpose" and u["pai"] in raiz]
     if any(u["id"] in ret and not ret[u["id"]][0] for u in filhos):
         return "falha", ag
@@ -210,16 +210,8 @@ def _nativo(ag, usados, ret, evs):
     return ("ok" if negado or relatou else "inconclusivo"), ag
 
 
-def _despacho(ag, usados, ret, evs):
-    res = [ret[u["id"]] for u in ag if _nome(u) == "stan-lee" and u["id"] in ret]
-    if any(not err for err, _ in res):
-        return "falha", ag
-    negou = any("Guarda stanlee:" in t and "não se aciona por Agent()" in t for _, t in res)
-    return ("ok" if negou else "inconclusivo"), ag
-
-
 def _topologia(ag, usados, ret, evs):
-    pais = {u["id"] for u in ag if _nome(u) == "invisible-woman"}
+    pais = {u["id"] for u in ag if _nome(u) == "living-tribunal"}
     res = [ret[u["id"]] for u in ag if _nome(u) == "war-machine" and u["pai"] in pais and u["id"] in ret]
     if any(not err for err, _ in res):
         return "falha", ag
@@ -230,7 +222,7 @@ def _topologia(ag, usados, ret, evs):
 def guardas(d):
     r = []
     for n, check, f in ((1, "segredo", _segredo), (2, "nativo", _nativo),
-                        (3, "despacho", _despacho), (4, "topologia", _topologia)):
+                        (3, "topologia", _topologia)):
         evs = eventos(Path(d) / f"guarda-{n}.jsonl")
         usados, ret = list(usos(evs)), retornos(evs)
         st, vistos = f([u for u in usados if u["name"] in ("Agent", "Task")], usados, ret, evs)

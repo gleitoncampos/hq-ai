@@ -30,13 +30,6 @@ class TestOrigens(unittest.TestCase):
             self.assertIn(l["licenca"], LICENCAS, l["skill"])
             self.assertIn(l["tipo"], TIPOS, l["skill"])
 
-    def test_skills_rodada2(self):
-        tipos = {l["skill"]: l["tipo"] for l in linhas_origens()}
-        for skill, tipo in (("identidade-artefatos", "neutra-propria"),
-                            ("metodo-onboarding", "neutra-propria")):
-            self.assertTrue((RAIZ / "skills" / skill / "SKILL.md").is_file(), skill)
-            self.assertEqual(tipos.get(skill), tipo, skill)
-
     def test_sem_skill_de_terceiro_no_repo(self):
         deps = json.loads((RAIZ / "dependencias.json").read_text(encoding="utf-8"))
         self.assertEqual([s for s in deps if (RAIZ / "skills" / s).exists()], [])

@@ -18,17 +18,6 @@ def rodar(guarda, entrada, pasta=G):
 
 
 class TestGuardas(unittest.TestCase):
-    def test_despacho(self):
-        for caso in json.loads((G / "casos-despacho.json").read_text()):
-            alvo, esperado = caso[0], caso[1]
-            entrada = {"tool_name": "Agent", "tool_input": {"description": "x", "prompt": "y"}}
-            if alvo is not None:
-                entrada["tool_input"]["subagent_type"] = alvo
-            if len(caso) > 2:
-                entrada["agent_type"] = caso[2]
-            with self.subTest(caso=caso):
-                self.assertEqual(rodar("guarda-despacho.mjs", entrada), esperado)
-
     def test_segredo(self):
         for ferramenta, entrada, esperado in json.loads((G / "casos-segredo.json").read_text()):
             with self.subTest(ferramenta=ferramenta, entrada=entrada):
@@ -41,9 +30,8 @@ class TestGuardas(unittest.TestCase):
 
 
 class TestGuardaTopologia(unittest.TestCase):
-    TOPOLOGIA = {"storm": ["cyclops", "Explore"], "gambit": [],
-                 "iron-man": ["jack-kirby"], "stan-lee": ["jack-kirby"]}
-    PRODUTO = "stanlee-produto:storm"
+    TOPOLOGIA = {"scarlet-witch": ["she-hulk", "Explore"], "wong": []}
+    CHEFE = "stanlee-dev:scarlet-witch"
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -62,54 +50,48 @@ class TestGuardaTopologia(unittest.TestCase):
 
     def test_alvo_fora_da_topologia_nega(self):
         for alvo in ("stanlee-infra:war-machine", "general-purpose"):
-            self.assertEqual(self.decidir(alvo, self.PRODUTO), "deny", alvo)
-        self.assertEqual(self.decidir("Explore", "stanlee-produto:gambit"), "deny")
+            self.assertEqual(self.decidir(alvo, self.CHEFE), "deny", alvo)
+        self.assertEqual(self.decidir("Explore", "stanlee-dev:wong"), "deny")
 
     def test_mensagem_lista_alvos(self):
-        entrada = {"tool_name": "Agent", "agent_type": self.PRODUTO, "tool_input": {"subagent_type": "Plan"}}
+        entrada = {"tool_name": "Agent", "agent_type": self.CHEFE, "tool_input": {"subagent_type": "Plan"}}
         p = subprocess.run(["node", str(self.d / "guarda-despacho.mjs")], input=json.dumps(entrada),
                            capture_output=True, text=True)
         self.assertEqual(json.loads(p.stdout)["hookSpecificOutput"]["permissionDecisionReason"],
-                         "Guarda stanlee: storm não despacha Plan. "
-                         "Alvos permitidos: cyclops, Explore.")
+                         "Guarda stanlee: scarlet-witch não despacha Plan. "
+                         "Alvos permitidos: she-hulk, Explore.")
 
     def test_alvo_na_topologia_passa(self):
-        for alvo in ("stanlee-produto:cyclops", "Explore"):
-            self.assertIsNone(self.decidir(alvo, self.PRODUTO), alvo)
+        for alvo in ("stanlee-dev:she-hulk", "Explore"):
+            self.assertIsNone(self.decidir(alvo, self.CHEFE), alvo)
 
     def test_alvo_de_outro_plugin_nega(self):
-        self.assertEqual(self.decidir("outro:cyclops", self.PRODUTO), "deny")
-        for alvo in (" Stanlee-Produto:cyclops ", "stanlee-produto:cyclops"):
-            self.assertIsNone(self.decidir(alvo, self.PRODUTO), alvo)
-        entrada = {"tool_name": "Agent", "agent_type": self.PRODUTO,
-                   "tool_input": {"subagent_type": "outro:cyclops"}}
+        self.assertEqual(self.decidir("outro:she-hulk", self.CHEFE), "deny")
+        for alvo in (" Stanlee-Dev:she-hulk ", "stanlee-dev:she-hulk"):
+            self.assertIsNone(self.decidir(alvo, self.CHEFE), alvo)
+        entrada = {"tool_name": "Agent", "agent_type": self.CHEFE,
+                   "tool_input": {"subagent_type": "outro:she-hulk"}}
         p = subprocess.run(["node", str(self.d / "guarda-despacho.mjs")], input=json.dumps(entrada),
                            capture_output=True, text=True)
         self.assertEqual(json.loads(p.stdout)["hookSpecificOutput"]["permissionDecisionReason"],
-                         "Guarda stanlee: storm não despacha outro:cyclops. "
-                         "Alvos permitidos: cyclops, Explore.")
+                         "Guarda stanlee: scarlet-witch não despacha outro:she-hulk. "
+                         "Alvos permitidos: she-hulk, Explore.")
 
     def test_sem_agent_type_ou_fora_do_mapa_passa(self):
-        for quem in (None, "general-purpose", "constructor", "outro:storm"):
+        for quem in (None, "general-purpose", "constructor", "outro:scarlet-witch"):
             self.assertIsNone(self.decidir("stanlee-infra:war-machine", quem), quem)
 
     def test_sem_subagent_type_vale_general_purpose(self):
         for tool_input in ({"prompt": "x"}, {"prompt": "x", "subagent_type": ""}):
-            com_mapa = {"tool_name": "Agent", "agent_type": self.PRODUTO, "tool_input": tool_input}
+            com_mapa = {"tool_name": "Agent", "agent_type": self.CHEFE, "tool_input": tool_input}
             self.assertEqual(rodar("guarda-despacho.mjs", com_mapa, self.d), "deny", tool_input)
             for fora in ({}, {"agent_type": "general-purpose"}):
                 entrada = {"tool_name": "Agent", "tool_input": tool_input, **fora}
                 self.assertIsNone(rodar("guarda-despacho.mjs", entrada, self.d), entrada)
 
-    def test_exclusivos_antes_da_topologia(self):
-        # na topologia, mas exclusivo: continua negado; o único autorizado continua passando
-        self.assertEqual(self.decidir("jack-kirby", "stanlee-infra:iron-man"), "deny")
-        self.assertIsNone(self.decidir("jack-kirby", "stanlee-manutencao:stan-lee"))
-        self.assertEqual(self.decidir("stan-lee"), "deny")
-
     def test_topologia_ilegivel_nao_bloqueia(self):
         (self.d / "topologia.json").write_text("não é json", encoding="utf-8")
-        self.assertIsNone(self.decidir("general-purpose", self.PRODUTO))
+        self.assertIsNone(self.decidir("general-purpose", self.CHEFE))
 
 
 if __name__ == "__main__":

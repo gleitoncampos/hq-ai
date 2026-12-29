@@ -6,8 +6,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DOMINIOS = {"nucleo", "dados", "dev", "infra", "privacidade", "manutencao", "marketing",
-            "operacoes", "organizacao", "produto", "qualidade"}
+DOMINIOS = {"nucleo", "dev", "infra", "qualidade"}
 CONECTORES = {"calendario", "email", "design", "tracker", "observabilidade", "navegador", "nuvem", "analytics", "publicacao", "documentos"}
 CAPACIDADES = {"leitura", "escrita", "shell", "despacho", "rede"} | {f"conector:{c}" for c in CONECTORES}
 NIVEIS = {"rapido", "medio", "forte"}

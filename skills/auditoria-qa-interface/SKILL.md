@@ -6,7 +6,7 @@ description: >-
   se a tela bate com o Figma, se o componente do design system foi usado como projetado, ou se a
   entrega cobre os critérios de aceite e o fluxo mapeado. NÃO use para auditoria de lógica de
   backend/API pura, sem componente visual, nem para revisão de design ainda não implementado
-  (design-critique/design-handoff).
+  (crítica de design e handoff).
 ---
 
 # Auditoria de QA — Figma, código e critério de aceite

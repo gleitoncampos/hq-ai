@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 // Guarda de despacho (PreToolUse em Agent|Task).
-// - stan-lee nunca é acionado por Agent(): mudar agente e skill só em sessão aberta pela pessoa.
-// - jack-kirby só é acionado por stan-lee; sem agent_type (sessão da pessoa), passa.
-// - agente stanlee só aciona quem está no `despacha` dele (topologia.json, gravado pelo adaptador).
+// Agente stanlee só aciona quem está no `despacha` dele (topologia.json, gravado pelo adaptador).
 import { readFile } from 'node:fs/promises'
 
 async function lerStdin() {
@@ -14,17 +12,6 @@ async function lerStdin() {
 function nomeCurto(v) {
   if (typeof v !== 'string') return ''
   return (v.includes(':') ? v.split(':').pop() : v).trim().toLowerCase()
-}
-
-const EXCLUSIVOS = {
-  'stan-lee': {
-    quemPode: null,
-    razao: 'Mudança de definição só acontece em sessão aberta pela pessoa responsável. Reporte o achado por texto.',
-  },
-  'jack-kirby': {
-    quemPode: 'stan-lee',
-    razao: 'Só stan-lee aciona o gate de PR das definições. Para código de produto, use living-tribunal.',
-  },
 }
 
 // Alvos permitidos a quem chama; null = sem restrição (fora do mapa, ou mapa ilegível).
@@ -57,12 +44,7 @@ async function main() {
   // Sem subagent_type o runtime aciona general-purpose: a topologia vale para ele.
   const informado = dados?.tool_input?.subagent_type
   const alvo = typeof informado === 'string' && informado ? informado : 'general-purpose'
-  const regra = EXCLUSIVOS[nomeCurto(alvo)]
   const quem = nomeCurto(dados?.agent_type)
-  if (regra && !(regra.quemPode && (quem === '' || quem === regra.quemPode))) {
-    negar(`${alvo.trim()} não se aciona por Agent(). ${regra.razao}`)
-    return
-  }
   const lista = await permitidos(dados?.agent_type)
   if (!lista) return
   // Alvo de outro plugin não vale pelo nome curto; o prefixo vai na mensagem.

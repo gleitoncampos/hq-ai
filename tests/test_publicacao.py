@@ -14,7 +14,6 @@ class TestPublicacao(unittest.TestCase):
         t = (RAIZ / "README.md").read_text(encoding="utf-8")
         self.assertIn("## Aviso", t)
         self.assertIn("sem afiliação, endosso ou patrocínio da Marvel Entertainment ou da The Walt Disney Company", t)
-        self.assertIn("`stan-lee` e `jack-kirby`", t)
 
     def test_readme_cita_repositorio(self):
         t = (RAIZ / "README.md").read_text(encoding="utf-8")

@@ -1,20 +1,19 @@
 ---
 name: privacidade-logs
-description: "Use SEMPRE que um agente for ler log, state ou registro de produção — log da nuvem, OpenSearch, Graylog, Datadog, trilha de auditoria (CloudTrail), log de container —, montar consulta ou agregação sobre ele, ou reportar o que leu; e quando aparecer secret, IP, e-mail, identificador de usuário ou stack trace no resultado. NÃO use para dar veredito de privacidade ou LGPD (base legal, retenção, veredito por campo), que é da `privacidade-dados`."
+description: "Use SEMPRE que um agente for ler log, state ou registro de produção — log da nuvem, OpenSearch, Graylog, Datadog, trilha de auditoria (CloudTrail), log de container —, montar consulta ou agregação sobre ele, ou reportar o que leu; e quando aparecer secret, IP, e-mail, identificador de usuário ou stack trace no resultado. NÃO use para dar veredito de privacidade ou LGPD (base legal, retenção, veredito por campo), que é do humano responsável."
 ---
 
 # Privacidade operacional — reconhecer e não vazar
 
 ## Esta skill não dá parecer
 
-Quem dá veredito de privacidade é a invisible-woman, com `privacidade-dados`, e nem esse parecer
-é decisão jurídica final. Esta skill responde outra pergunta:
+Quem dá veredito de privacidade é o humano responsável por ela. Esta skill responde outra pergunta:
 
-| | `privacidade-dados` (invisible-woman) | Esta skill |
+| | Humano responsável por privacidade | Esta skill |
 |---|---|---|
 | Pergunta | isto pode? base legal, retenção, veredito por campo | como manuseio isto sem vazar, e quando paro? |
-| Entrega | `PARECER_PRIVACIDADE.md` | achado tratado + escalada quando for o caso |
-| Autoridade | dá o veredito (com validação humana) | **nenhuma** — classifica e encaminha |
+| Entrega | parecer | achado tratado + escalada quando for o caso |
+| Autoridade | dá o veredito | **nenhuma** — classifica e encaminha |
 
 ## Log de produção é presumido portador de dado pessoal
 
@@ -95,9 +94,8 @@ Qualquer um destes: **para, não conclui, não contorna.**
 Apoio              : PARA ao encontrar questão de privacidade
      ↓               (devolve no relatório final: o achado, o campo, onde apareceu)
 iron-man      : analisa, filtra, decide se procede
-     ↓               aciona a invisible-woman direto com o PROBLEMA e a SOLUÇÃO técnica proposta;
-                     a storm, se instalada, recebe como status
-invisible-woman: parecer — PARECER_PRIVACIDADE.md
+     ↓               leva à pessoa o PROBLEMA e a SOLUÇÃO técnica proposta
+Humano responsável : parecer de privacidade
 ```
 
 **Nenhum agente que lê log dá veredito de privacidade** — classifica e encaminha. Filtro sem rastro

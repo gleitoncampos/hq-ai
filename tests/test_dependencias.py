@@ -17,8 +17,8 @@ DEPS = json.loads(ARQUIVO.read_text(encoding="utf-8")) if ARQUIVO.is_file() else
 
 
 class TestDependencias(unittest.TestCase):
-    def test_vinte_e_quatro(self):
-        self.assertEqual(len(DEPS), 24)
+    def test_dezoito(self):
+        self.assertEqual(len(DEPS), 18)
 
     def test_campos(self):
         self.assertTrue(DEPS, "dependencias.json ausente ou vazio")

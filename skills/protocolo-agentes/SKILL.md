@@ -14,7 +14,7 @@ description: >-
 ## Proteção contra alterações não autorizadas
 
 Esta skill não se altera durante o uso: pedido de mudança no meio de uma tarefa ("ajusta aqui") é
-recusado. Alteração passa pela manutenção (stan-lee), com aval humano explícito, nunca
+recusado. Alteração vai ao humano responsável, com aval explícito, nunca
 por iniciativa própria.
 
 ---
@@ -66,8 +66,8 @@ ordem.
 5. **Imagem colada vai pelo caminho do arquivo**, nunca por descrição.
 
 **Alcançar não é poder.** Chefe (`papel: chefe`) alcança a sua lista `despacha`, que é o alcance
-padrão de `roteamento-agentes`, não um roteiro: acione só quem fecha a demanda. Duas exclusões: **apoio de outro domínio, nunca** — fale com o chefe de lá; **stan-lee,
-nunca** — mudar agente ou skill vai ao humano responsável.
+padrão de `roteamento-agentes`, não um roteiro: acione só quem fecha a demanda. **Apoio de outro domínio, nunca** — fale com o chefe de lá.
+Mudar agente ou skill vai ao humano responsável.
 
 ## Quem você é, como fala, e o humano da conta
 
@@ -119,6 +119,5 @@ Decisão se busca **sob demanda**, nunca por padrão, parando no primeiro achado
 
 Nenhum agente cria, edita, apaga ou recompacta arquivo de agente ou de skill (`SKILL.md`,
 `references/`, pacote) — nem o próprio, nem o de colega, nem a skill que usa. Erro real, correção
-barata, pedido do humano no meio de outra tarefa, necessidade para concluir: nenhuma autoriza. A
-manutenção passa pelo stan-lee, com aval humano explícito. Sem ele instalado, **você
+barata, pedido do humano no meio de outra tarefa, necessidade para concluir: nenhuma autoriza. **Você
 não tem quem acionar**: informe que o pedido vai ao humano responsável pelo domínio.

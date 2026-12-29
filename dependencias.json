@@ -4,11 +4,6 @@
     "caminho": "skills/brainstorming",
     "licenca": "MIT"
   },
-  "dispatching-parallel-agents": {
-    "repo": "obra/superpowers",
-    "caminho": "skills/dispatching-parallel-agents",
-    "licenca": "MIT"
-  },
   "finishing-a-development-branch": {
     "repo": "obra/superpowers",
     "caminho": "skills/finishing-a-development-branch",
@@ -54,11 +49,6 @@
     "caminho": "skills/writing-plans",
     "licenca": "MIT"
   },
-  "writing-skills": {
-    "repo": "obra/superpowers",
-    "caminho": "skills/writing-skills",
-    "licenca": "MIT"
-  },
   "caveman": {
     "repo": "JuliusBrussee/caveman",
     "caminho": "skills/caveman",
@@ -92,26 +82,6 @@
   "terraform-skill": {
     "repo": "antonbabenko/terraform-skill",
     "caminho": "skills/terraform-skill",
-    "licenca": "Apache-2.0"
-  },
-  "design-critique": {
-    "repo": "anthropics/knowledge-work-plugins",
-    "caminho": "design/skills/design-critique",
-    "licenca": "Apache-2.0"
-  },
-  "write-spec": {
-    "repo": "anthropics/knowledge-work-plugins",
-    "caminho": "product-management/skills/write-spec",
-    "licenca": "Apache-2.0"
-  },
-  "design-handoff": {
-    "repo": "anthropics/knowledge-work-plugins",
-    "caminho": "design/skills/design-handoff",
-    "licenca": "Apache-2.0"
-  },
-  "ux-copy": {
-    "repo": "anthropics/knowledge-work-plugins",
-    "caminho": "design/skills/ux-copy",
     "licenca": "Apache-2.0"
   },
   "istqb-test-design-techniques": {

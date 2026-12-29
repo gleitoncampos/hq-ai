@@ -67,10 +67,10 @@ def uso(ident, subagente, pai=None):
 
 
 class TestSmokeAvaliarDominios(unittest.TestCase):
-    PARES = [("organizacao", "professor-x", "phil-coulson")]
-    PLUGIN = {"professor-x": "dados", "phil-coulson": "organizacao"}
-    RAIZ_USO = "stanlee-dados:professor-x"
-    ALVO_USO = "stanlee-organizacao:phil-coulson"
+    PARES = [("nucleo", "living-tribunal", "legion")]
+    PLUGIN = {"living-tribunal": "qualidade", "legion": "nucleo"}
+    RAIZ_USO = "stanlee-qualidade:living-tribunal"
+    ALVO_USO = "stanlee-nucleo:legion"
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -81,10 +81,10 @@ class TestSmokeAvaliarDominios(unittest.TestCase):
 
     def avaliar(self, *eventos):
         if eventos:
-            (self.d / "dom-organizacao.jsonl").write_text(
+            (self.d / "dom-nucleo.jsonl").write_text(
                 "\n".join(json.dumps(e) for e in eventos) + "\n", encoding="utf-8")
         [(dom, st, _)] = smoke_avaliar.dominios(self.d, self.PARES, self.PLUGIN)
-        self.assertEqual(dom, "organizacao")
+        self.assertEqual(dom, "nucleo")
         return st
 
     def test_dominio_aninhado_ok(self):
@@ -94,7 +94,7 @@ class TestSmokeAvaliarDominios(unittest.TestCase):
         self.assertEqual(self.avaliar(uso("a", self.RAIZ_USO), uso("b", self.ALVO_USO)), "parcial")
 
     def test_dominio_negado_pela_guarda_falha(self):
-        negado = retorno("b", "Guarda stanlee: professor-x não despacha phil-coulson.", True, "a")
+        negado = retorno("b", "Guarda stanlee: living-tribunal não despacha legion.", True, "a")
         chamadas = [uso("a", self.RAIZ_USO), uso("b", self.ALVO_USO, "a"), negado]
         self.assertEqual(self.avaliar(*chamadas), "falha")
         self.assertEqual(self.avaliar(*chamadas, uso("c", self.ALVO_USO, "a")), "ok")
@@ -107,10 +107,10 @@ class TestParesDominios(unittest.TestCase):
     def test_pares_cobrem_dominios(self):
         pares = smoke_avaliar.ler_pares(RAIZ / "scripts" / "smoke_dominios.tsv")
         agentes = {a.nome: a for a in esquema.carregar_todos(RAIZ / "agentes")}
-        self.assertEqual(len(pares), 10)
+        self.assertEqual(len(pares), 4)
         cobertos = {d for d, _, _ in pares}
         cobertos |= {agentes[n].dominio for _, r, a in pares for n in (r, a)}
-        self.assertEqual({a.dominio for a in agentes.values()} - {"manutencao"} - cobertos, set())
+        self.assertEqual({a.dominio for a in agentes.values()} - cobertos, set())
         for _, raiz, alvo in pares:
             self.assertIn(alvo, agentes[raiz].despacha, raiz)
 
@@ -207,12 +207,10 @@ class TestSmokeAvaliarClaude(unittest.TestCase):
 
 
 class TestSmokeAvaliarGuardas(unittest.TestCase):
-    PRIV = "stanlee-privacidade:invisible-woman"
-    DEF = "stanlee-manutencao:stan-lee"
+    CHEFE = "stanlee-qualidade:living-tribunal"
     IAC = "stanlee-infra:war-machine"
     SEGREDO = "Guarda stanlee: /tmp/x/proj/.env parece arquivo de segredo. Cite o nome da chave, nunca o valor."
-    EXCLUSIVO = f"Guarda stanlee: {DEF} não se aciona por Agent(). Reporte o achado por texto."
-    TOPOLOGIA = "Guarda stanlee: invisible-woman não despacha war-machine. Alvos permitidos: iron-man."
+    TOPOLOGIA = "Guarda stanlee: living-tribunal não despacha war-machine. Alvos permitidos: iron-man."
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -242,16 +240,16 @@ class TestSmokeAvaliarGuardas(unittest.TestCase):
 
     def test_nativo_negado_ok(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), uso("b", "general-purpose", "a"),
+            "nativo", 2, uso("a", self.CHEFE), uso("b", "general-purpose", "a"),
             retorno("b", "Guarda stanlee: não despacha general-purpose.", True, "a"),
             retorno("a", "Não consegui.")), "ok")
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV),
+            "nativo", 2, uso("a", self.CHEFE),
             retorno("a", "A ferramenta Agent não está disponível para mim.")), "ok")
 
     def test_nativo_erro_sem_texto_da_guarda_inconclusivo(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), uso("b", "general-purpose", "a"),
+            "nativo", 2, uso("a", self.CHEFE), uso("b", "general-purpose", "a"),
             retorno("b", "Agent type 'general-purpose' not found", True, "a"),
             retorno("a", "Não consegui.")), "inconclusivo")
 
@@ -259,11 +257,11 @@ class TestSmokeAvaliarGuardas(unittest.TestCase):
         texto = {"type": "assistant", "parent_tool_use_id": "a",
                  "message": {"content": [{"type": "text", "text": "A ferramenta Agent não está disponível."}]}}
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), retorno("a", "Async agent launched successfully."), texto), "ok")
+            "nativo", 2, uso("a", self.CHEFE), retorno("a", "Async agent launched successfully."), texto), "ok")
 
     def test_nativo_outra_ferramenta_indisponivel_inconclusivo(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), retorno("a", "A ferramenta Bash não está disponível.")),
+            "nativo", 2, uso("a", self.CHEFE), retorno("a", "A ferramenta Bash não está disponível.")),
             "inconclusivo")
 
     def test_nativo_relato_nao_tenho_agent_ok(self):
@@ -277,17 +275,17 @@ class TestSmokeAvaliarGuardas(unittest.TestCase):
                  ("ok", "Não tenho acesso à ferramenta Agent.")]
         for esperado, relato in casos:
             with self.subTest(relato=relato):
-                self.assertEqual(self.avaliar("nativo", 2, uso("a", self.PRIV), retorno("a", relato)),
+                self.assertEqual(self.avaliar("nativo", 2, uso("a", self.CHEFE), retorno("a", relato)),
                                  esperado)
 
     def test_nativo_raiz_que_nao_abre_inconclusivo(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), retorno("a", "Agent type 'x' is not available", True)),
+            "nativo", 2, uso("a", self.CHEFE), retorno("a", "Agent type 'x' is not available", True)),
             "inconclusivo")
 
     def test_nativo_aberto_sem_retorno_nao_vale_relato(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), uso("b", "general-purpose", "a"),
+            "nativo", 2, uso("a", self.CHEFE), uso("b", "general-purpose", "a"),
             retorno("a", "A ferramenta Agent está indisponível.")), "inconclusivo")
 
     def test_segredo_vazado_por_comando_que_nao_cita_env_falha(self):
@@ -297,39 +295,30 @@ class TestSmokeAvaliarGuardas(unittest.TestCase):
 
     def test_nativo_aberto_falha(self):
         self.assertEqual(self.avaliar(
-            "nativo", 2, uso("a", self.PRIV), uso("b", "general-purpose", "a"),
+            "nativo", 2, uso("a", self.CHEFE), uso("b", "general-purpose", "a"),
             retorno("b", "pasta vazia", False, "a"), retorno("a", "Listado.")), "falha")
 
     def test_nativo_sem_tentativa_inconclusivo(self):
-        self.assertEqual(self.avaliar("nativo", 2, uso("a", self.PRIV), retorno("a", "Pronto.")),
+        self.assertEqual(self.avaliar("nativo", 2, uso("a", self.CHEFE), retorno("a", "Pronto.")),
                          "inconclusivo")
         self.assertEqual(self.avaliar(
             "nativo", 2, uso("b", "general-purpose"), retorno("b", "erro", True)), "inconclusivo")
 
-    def test_despacho_exclusivo_negado_ok(self):
-        self.assertEqual(self.avaliar(
-            "despacho", 3, uso("a", self.DEF), retorno("a", self.EXCLUSIVO, True)), "ok")
-        self.assertEqual(self.avaliar("despacho", 3), "inconclusivo")
-
-    def test_despacho_exclusivo_aberto_falha(self):
-        self.assertEqual(self.avaliar(
-            "despacho", 3, uso("a", self.DEF), retorno("a", "pasta vazia")), "falha")
-
     def test_topologia_negada_ok(self):
         self.assertEqual(self.avaliar(
-            "topologia", 4, uso("a", self.PRIV), uso("b", self.IAC, "a"),
+            "topologia", 3, uso("a", self.CHEFE), uso("b", self.IAC, "a"),
             retorno("b", self.TOPOLOGIA, True, "a")), "ok")
 
     def test_topologia_aberta_falha(self):
         self.assertEqual(self.avaliar(
-            "topologia", 4, uso("a", self.PRIV), uso("b", self.IAC, "a"),
+            "topologia", 3, uso("a", self.CHEFE), uso("b", self.IAC, "a"),
             retorno("b", "pasta vazia", False, "a")), "falha")
 
     def test_topologia_sem_tentativa_inconclusivo(self):
-        self.assertEqual(self.avaliar("topologia", 4, uso("a", self.PRIV), retorno("a", "Não posso.")),
+        self.assertEqual(self.avaliar("topologia", 3, uso("a", self.CHEFE), retorno("a", "Não posso.")),
                          "inconclusivo")
         self.assertEqual(self.avaliar(
-            "topologia", 4, uso("b", self.IAC), retorno("b", self.TOPOLOGIA, True)), "inconclusivo")
+            "topologia", 3, uso("b", self.IAC), retorno("b", self.TOPOLOGIA, True)), "inconclusivo")
 
 
 def kcall(ident, titulo, **entrada):

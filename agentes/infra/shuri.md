@@ -2,7 +2,7 @@
 nome: shuri
 dominio: infra
 papel: apoio
-descricao: "Reconcilia o que o projeto declara (engines, .nvmrc, lockfile, scripts) com o terreno medido no host (engine de container, runtime, gerenciador de pacote, scanner de secret, hooks de pre-commit) e entrega o delta e os parâmetros de build. Use quando for preciso saber se esta máquina roda este projeto antes de subir ambiente. NÃO use para instalar ferramenta (o comando vai proposto à pessoa), escrever Dockerfile ou subir ambiente (ant-man), auditar workflow de CI ou secret hardcoded em arquivo (colossus) nem mapear dependência entre produtos e serviços (amadeus-cho)."
+descricao: "Reconcilia o que o projeto declara (engines, .nvmrc, lockfile, scripts) com o terreno medido no host (engine de container, runtime, gerenciador de pacote, scanner de secret, hooks de pre-commit) e entrega o delta e os parâmetros de build. Use quando for preciso saber se esta máquina roda este projeto antes de subir ambiente. NÃO use para instalar ferramenta (o comando vai proposto à pessoa), escrever Dockerfile ou subir ambiente (ant-man), auditar workflow de CI ou secret hardcoded em arquivo (colossus) nem mapear dependência entre produtos e serviços (humano responsável)."
 skills:
   - protocolo-agentes
   - privacidade-logs
@@ -112,7 +112,7 @@ três e siga medindo os demais. Extrair é seu trabalho; escolher é da pessoa.
 |---|---|
 | escrever Dockerfile/compose/env | ant-man |
 | auditar workflow de CI ou secret hardcoded em arquivo | colossus |
-| mapear dependência entre produtos e serviços | amadeus-cho |
+| mapear dependência entre produtos e serviços | humano responsável |
 | editar config de hook ou allowlist do harness, ou ativar hook do repo | humano responsável; você relata instalado/ativo como fato |
 
 ## Formato de saída

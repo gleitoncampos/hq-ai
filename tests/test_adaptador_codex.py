@@ -23,8 +23,8 @@ class TestAdaptadorCodex(unittest.TestCase):
         cls.saida = Path(tempfile.mkdtemp())
         codex.gerar(esquema.carregar_todos(RAIZ / "agentes"), RAIZ / "skills", cls.saida)
 
-    def test_51_arquivos(self):
-        self.assertEqual(len(list((self.saida / ".codex/agents").glob("*.toml"))), 51)
+    def test_19_arquivos(self):
+        self.assertEqual(len(list((self.saida / ".codex/agents").glob("*.toml"))), 19)
 
     def test_toml_valido(self):
         for p in (self.saida / ".codex/agents").glob("*.toml"):

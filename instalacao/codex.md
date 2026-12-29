@@ -15,7 +15,7 @@ Status: não testado (smoke pendente — ver "Smoke")
 Mapeamento: `nivel` → `model_reasoning_effort` (low/medium/high); `sandbox_mode` = `read-only` sem escrita nem shell, senão `workspace-write`; `[agents] max_depth = 3` para despacho aninhado. Doc: https://developers.openai.com/codex/subagents
 
 Lacunas:
-- **Sem guardas.** Não há equivalente aos hooks `PreToolUse` das guardas de segredo e de despacho no adaptador. A trava de `stan-lee` e `jack-kirby` vale só pela regra escrita nos agentes, e a leitura de `.env`/`*.pem` depende do sandbox e da sua aprovação.
+- **Sem guardas.** Não há equivalente aos hooks `PreToolUse` das guardas de segredo e de despacho no adaptador. A leitura de `.env`/`*.pem` depende do sandbox e da sua aprovação.
 - `despacha` não restringe quem o agente aciona; o Codex não tem lista de alvos por agente. `ROTEAMENTO.md` é a regra.
 - A skill `medir-consumo` lê transcripts do Claude e não funciona no Codex.
 - Skills globais em `~/.agents/skills` também aparecem para os agentes do projeto.

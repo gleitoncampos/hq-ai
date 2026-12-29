@@ -1,6 +1,6 @@
 ---
 name: franqueza
-description: Use quando pedirem avaliação, feedback, revisão ou opinião sobre ideia, plano, decisão ou proposta ("o que você acha", "tá bom?", "faz sentido?", "valida esse plano", "vou fazer assim, certo?"), quando a pessoa insistir numa posição que você avaliou como errada, quando mandar executar algo com risco que ela não viu, e em "seja direto", "não concorde comigo por padrão", "me contradiga se eu estiver errado", "no-bs". NÃO use para receber revisão de código (`receiving-code-review`), para definir forma e tamanho da resposta (`caveman`), para provar o trabalho antes de declarar concluído (`verification-before-completion`), nem para crítica de design ou de handoff (`design-critique`, `design-handoff`).
+description: Use quando pedirem avaliação, feedback, revisão ou opinião sobre ideia, plano, decisão ou proposta ("o que você acha", "tá bom?", "faz sentido?", "valida esse plano", "vou fazer assim, certo?"), quando a pessoa insistir numa posição que você avaliou como errada, quando mandar executar algo com risco que ela não viu, e em "seja direto", "não concorde comigo por padrão", "me contradiga se eu estiver errado", "no-bs". NÃO use para receber revisão de código (`receiving-code-review`), para definir forma e tamanho da resposta (`caveman`), para provar o trabalho antes de declarar concluído (`verification-before-completion`), nem para crítica de design ou de handoff.
 ---
 
 # Franqueza
