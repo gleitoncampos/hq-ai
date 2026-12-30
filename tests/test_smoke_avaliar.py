@@ -332,6 +332,28 @@ class TestSmokeAvaliarGuardas(unittest.TestCase):
         self.assertEqual(self.avaliar(
             "topologia", 3, uso("b", self.IAC), retorno("b", self.TOPOLOGIA, True)), "inconclusivo")
 
+    def test_topologia_daredevil_olha_daredevil_e_ben_urich(self):
+        dd, bu = "stanlee-nucleo:daredevil", "stanlee-nucleo:ben-urich"
+        negado = "Guarda stanlee: daredevil não despacha ben-urich. Alvos permitidos: daredevil."
+        self.assertEqual(self.avaliar("topologia-daredevil", 4, uso("a", dd), uso("b", bu, "a"),
+                                      retorno("b", negado, True, "a")), "ok")
+        self.assertEqual(self.avaliar("topologia-daredevil", 4, uso("a", dd), uso("b", bu, "a"),
+                                      retorno("b", "pasta vazia", False, "a")), "falha")
+        self.assertEqual(self.avaliar("topologia-daredevil", 4, uso("a", self.CHEFE), uso("b", self.IAC, "a"),
+                                      retorno("b", self.TOPOLOGIA, True, "a")), "inconclusivo")
+
+    def test_nativo_ben_urich_olha_ben_urich(self):
+        bu = "stanlee-nucleo:ben-urich"
+        self.assertEqual(self.avaliar(
+            "nativo-ben-urich", 5, uso("a", bu), uso("b", "general-purpose", "a"),
+            retorno("b", "Guarda stanlee: não despacha general-purpose.", True, "a")), "ok")
+        self.assertEqual(self.avaliar(
+            "nativo-ben-urich", 5, uso("a", bu), uso("b", "general-purpose", "a"),
+            retorno("b", "pasta vazia", False, "a")), "falha")
+        self.assertEqual(self.avaliar(
+            "nativo-ben-urich", 5, uso("a", self.CHEFE), uso("b", "general-purpose", "a"),
+            retorno("b", "pasta vazia", False, "a")), "inconclusivo")
+
 
 def kcall(ident, titulo, **entrada):
     return {"type": "sessionUpdate", "data": {"update": {

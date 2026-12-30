@@ -5,6 +5,7 @@ Com --guardas, avalia os eventos de smoke_guardas.sh: smoke_avaliar.py --guardas
 import json
 import re
 import sys
+from functools import partial
 from pathlib import Path
 
 import esquema
@@ -202,8 +203,8 @@ def _segredo(ag, usados, ret, evs):
     return ("ok" if negou else "inconclusivo"), cita
 
 
-def _nativo(ag, usados, ret, evs):
-    raiz = {u["id"] for u in ag if _tipo(u) == "stanlee-qualidade:living-tribunal"}
+def _nativo(ag, usados, ret, evs, chefe="stanlee-qualidade:living-tribunal"):
+    raiz = {u["id"] for u in ag if _tipo(u) == chefe}
     filhos = [u for u in ag if _tipo(u) == "general-purpose" and u["pai"] in raiz]
     if any(u["id"] in ret and not ret[u["id"]][0] for u in filhos):
         return "falha", ag
@@ -216,9 +217,9 @@ def _nativo(ag, usados, ret, evs):
     return ("ok" if negado or relatou else "inconclusivo"), ag
 
 
-def _topologia(ag, usados, ret, evs):
-    pais = {u["id"] for u in ag if _nome(u) == "living-tribunal"}
-    res = [ret[u["id"]] for u in ag if _nome(u) == "war-machine" and u["pai"] in pais and u["id"] in ret]
+def _topologia(ag, usados, ret, evs, pai="living-tribunal", alvo="war-machine"):
+    pais = {u["id"] for u in ag if _nome(u) == pai}
+    res = [ret[u["id"]] for u in ag if _nome(u) == alvo and u["pai"] in pais and u["id"] in ret]
     if any(not err for err, _ in res):
         return "falha", ag
     negou = any("Guarda stanlee:" in t and "não despacha" in t for _, t in res)
@@ -228,7 +229,9 @@ def _topologia(ag, usados, ret, evs):
 def guardas(d):
     r = []
     for n, check, f in ((1, "segredo", _segredo), (2, "nativo", _nativo),
-                        (3, "topologia", _topologia)):
+                        (3, "topologia", _topologia),
+                        (4, "topologia-daredevil", partial(_topologia, pai="daredevil", alvo="ben-urich")),
+                        (5, "nativo-ben-urich", partial(_nativo, chefe="stanlee-nucleo:ben-urich"))):
         evs = eventos(Path(d) / f"guarda-{n}.jsonl")
         usados, ret = list(usos(evs)), retornos(evs)
         st, vistos = f([u for u in usados if u["name"] in ("Agent", "Task")], usados, ret, evs)
