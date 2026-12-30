@@ -1,0 +1,14 @@
+{
+ "result": {
+  "name": "ubuntu",
+  "releases": [
+   {
+    "name": "24.04",
+    "eolFrom": "2029-05-31",
+    "latest": {
+     "name": "24.04.5"
+    }
+   }
+  ]
+ }
+}

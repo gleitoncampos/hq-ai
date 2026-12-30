@@ -1,0 +1,21 @@
+{
+ "result": {
+  "name": "opensearch",
+  "releases": [
+   {
+    "name": "3",
+    "eolFrom": null,
+    "latest": {
+     "name": "3.10.1"
+    }
+   },
+   {
+    "name": "2",
+    "eolFrom": null,
+    "latest": {
+     "name": "2.19.9"
+    }
+   }
+  ]
+ }
+}

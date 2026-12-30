@@ -1,0 +1,60 @@
+[
+ {
+  "ghsa_id": "GHSA-94rx-w76m-99pj",
+  "cve_id": null,
+  "cvss": {
+   "score": 6.5
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "docker",
+     "name": "OpenSearch"
+    },
+    "vulnerable_version_range": ">= 2.19.0, < 2.19.8",
+    "patched_versions": "2.19.8"
+   },
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": "org.opensearch.plugin:opensearch-security"
+    },
+    "vulnerable_version_range": ">= 2.19.0.0, < 2.19.8.0",
+    "patched_versions": "2.19.8.0"
+   },
+   {
+    "package": {
+     "ecosystem": "docker",
+     "name": "OpenSearch"
+    },
+    "vulnerable_version_range": ">= 3.0.0, < 3.10.0",
+    "patched_versions": "3.10.0"
+   },
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": "org.opensearch.plugin:opensearch-security"
+    },
+    "vulnerable_version_range": ">= 3.0.0.0, < 3.10.0.0",
+    "patched_versions": "3.10.0.0"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-x5hg-x4gv-j98m",
+  "cve_id": null,
+  "cvss": {
+   "score": 2.2
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": " org.opensearch.plugin:opensearch-security"
+    },
+    "vulnerable_version_range": "2.18.0–2.19.3,3.0.0–3.2.0",
+    "patched_versions": ">=2.19.4.0,>=3.3.0.0"
+   }
+  ]
+ }
+]

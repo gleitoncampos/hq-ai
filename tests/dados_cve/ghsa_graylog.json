@@ -1,0 +1,129 @@
+[
+ {
+  "ghsa_id": "GHSA-rr36-2rmw-f3hf",
+  "cve_id": null,
+  "cvss": {
+   "score": 4.3
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog Server"
+    },
+    "vulnerable_version_range": "< 7.1.12, < 7.2.2",
+    "patched_versions": "7.1.12, 7.2.2"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-w9wq-g358-3x8g",
+  "cve_id": "CVE-2026-144463",
+  "cvss": {
+   "score": 7.2
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog Server"
+    },
+    "vulnerable_version_range": "< 7.0.13, < 7.1.9",
+    "patched_versions": "7.0.13, 7.1.9"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-xwgc-q8x5-538w",
+  "cve_id": null,
+  "cvss": {
+   "score": 7.5
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog Server"
+    },
+    "vulnerable_version_range": "<= 7.0.12, <= 7.1.8",
+    "patched_versions": "7.0.13, 7.1.9"
+   },
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog Forwarder"
+    },
+    "vulnerable_version_range": "<= 7.5",
+    "patched_versions": "7.6"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-m9c2-85gv-8xr5",
+  "cve_id": "CVE-2026-69190",
+  "cvss": {
+   "score": 6.3
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog Server"
+    },
+    "vulnerable_version_range": ">= 6.3.0",
+    "patched_versions": "6.3.14, 7.0.9, 7.1.4 "
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-3m86-c9x3-vwm9",
+  "cve_id": "CVE-2025-53106",
+  "cvss": {
+   "score": null
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": ""
+    },
+    "vulnerable_version_range": ">=6.2.0",
+    "patched_versions": "6.2.4, 6.3.0-rc.2"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-76vf-mpmx-777j",
+  "cve_id": "CVE-2025-46827",
+  "cvss": {
+   "score": 8.0
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "Graylog"
+    },
+    "vulnerable_version_range": "<= 6.0.13, <= 6.1.9",
+    "patched_versions": ">= 6.0.14, >= 6.1.10, >= 6.2.0"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-3fqm-frhg-7c85",
+  "cve_id": "CVE-2023-41041",
+  "cvss": {
+   "score": null
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": ""
+    },
+    "vulnerable_version_range": ">= 1.0 (?)",
+    "patched_versions": "5.1.3, 5.0.9"
+   }
+  ]
+ }
+]

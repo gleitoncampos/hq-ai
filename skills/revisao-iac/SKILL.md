@@ -1,6 +1,6 @@
 ---
 name: revisao-iac
-description: "Use quando o iron-man for dar veredito sobre proposta de mudança de um apoio (war-machine, colossus, ultron, bishop, ant-man): plan de Terraform, tfvars, workflow de CI/CD e o pin das actions, role Ansible, config de deploy de container, regra de WAF, Dockerfile — inclusive 'aprova esse plan?', 'revisa esse workflow', 'pode copiar para a árvore?'. NÃO use para relatório de diagnóstico (checklist da shuri, métrica do watcher, achado do ultron, permissão da black-widow), que não muda nada e não tem o que aprovar, nem para código de produto, que é da auditoria-qa-interface."
+description: "Use quando o iron-man for dar veredito sobre proposta de mudança de um apoio (war-machine, colossus, ultron, bishop, ant-man) ou do luke-cage: plan de Terraform, tfvars, workflow de CI/CD e o pin das actions, role Ansible, config de deploy de container, regra de WAF, Dockerfile, hardening de servidor, banco, firewall ou container — inclusive 'aprova esse plan?', 'revisa esse workflow', 'pode copiar para a árvore?'. NÃO use para relatório de diagnóstico (checklist da shuri, métrica do watcher, achado do ultron, permissão da black-widow), que não muda nada e não tem o que aprovar, nem para código de produto, que é da auditoria-qa-interface."
 ---
 
 # Revisão adversarial de IaC
@@ -13,7 +13,7 @@ Diagnóstico não muda nada; não há o que aprovar, e carregar esta skill para 
 
 | Revisa | Não revisa |
 |---|---|
-| `terraform plan`, tfvars, workflow de CI/CD, role Ansible e config de deploy (ex.: task definition ECS) do war-machine, diff de hardening proposto pelo colossus, regra de WAF proposta pelo ultron, Dockerfile do ant-man | checklist de terreno da shuri, métrica do watcher, relatório de log do ultron, achado de permissão da black-widow |
+| `terraform plan`, tfvars, workflow de CI/CD, role Ansible e config de deploy (ex.: task definition ECS) do war-machine, diff de hardening proposto pelo colossus, hardening proposto pelo luke-cage (via nick-fury, com ou sem IaC), regra de WAF proposta pelo ultron, Dockerfile do ant-man | checklist de terreno da shuri, métrica do watcher, relatório de log do ultron, achado de permissão da black-widow |
 
 ## Postura: hipótese → refutação → evidência
 
@@ -50,6 +50,9 @@ dito e justificado.
   `secrets`; imagem por tag mutável em vez de digest; variável de ambiente que some em relação à
   versão em uso; role da task com escopo maior que o serviço exige; health check que sempre passa
   (`|| exit 0`, `["CMD", "true"]`).
+- **Hardening proposto pelo luke-cage**: achado sem evidência ou sem referência com versão; opção que não
+  existe na versão do ativo; risco de aplicar ou reversão ausente; mudança que pode tirar o acesso de quem
+  aplica sem segunda sessão ou console; valor que depende do uso, suposto em vez de perguntado.
 
 ## Severidade — vocabulário exclusivo do revisor
 
@@ -66,7 +69,7 @@ achado em volume (colossus, ultron) chega sem prioridade; a prioridade nasce aqu
 
 Cada item: **arquivo** · **o que está errado** · **o que deveria ser** · **severidade** · **o
 apoio responsável pela correção**. Fechar dizendo explicitamente o que o "aprovado" autoriza
-(copiar para a árvore) e o que ele não autoriza (apply, deploy, merge, push — sempre decisão do
+(copiar para a árvore; sem IaC, a pessoa aplicar à mão) e o que ele não autoriza (apply, deploy, merge, push — sempre decisão do
 usuário).
 
 ## Por que não é a `requesting-code-review`

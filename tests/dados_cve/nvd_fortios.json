@@ -1,0 +1,182 @@
+{
+ "resultsPerPage": 4,
+ "startIndex": 0,
+ "totalResults": 4,
+ "vulnerabilities": [
+  {
+   "cve": {
+    "id": "CVE-2005-4570",
+    "metrics": {
+     "cvssMetricV2": [
+      {
+       "type": "Primary",
+       "cvssData": {
+        "baseScore": 7.8
+       }
+      }
+     ]
+    },
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:o:fortinet:fortios:2.50:*:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:o:fortinet:fortios:2.80:*:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:o:fortinet:fortios:3.0:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nodes": [
+       {
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:h:fortinet:forticlient:2.0:*:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:h:fortinet:fortimanager:2.80:*:*:*:*:*:*:*"
+         },
+         {
+          "vulnerable": false,
+          "criteria": "cpe:2.3:h:fortinet:fortimanager:3.0:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-26007",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 5.3
+       }
+      },
+      {
+       "type": "Primary",
+       "cvssData": {
+        "baseScore": 7.5
+       }
+      }
+     ]
+    },
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:7.4.1:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-46665",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 3.7
+       }
+      },
+      {
+       "type": "Primary",
+       "cvssData": {
+        "baseScore": 3.7
+       }
+      }
+     ]
+    },
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "7.4.0",
+          "versionEndExcluding": "7.4.5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:7.6.0:*:*:*:*:*:*:*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2025-68686",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 5.9
+       }
+      }
+     ]
+    },
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "6.4.0",
+          "versionEndExcluding": "7.4.7"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "7.6.0",
+          "versionEndExcluding": "7.6.2"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

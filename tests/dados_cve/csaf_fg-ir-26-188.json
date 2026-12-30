@@ -1,0 +1,16 @@
+{
+ "document": {
+  "tracking": {
+   "id": "FG-IR-26-188"
+  }
+ },
+ "product_tree": {
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Fortinet PSIRT",
+    "branches": []
+   }
+  ]
+ }
+}

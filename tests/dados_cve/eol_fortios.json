@@ -1,0 +1,17 @@
+{
+ "result": {
+  "name": "fortios",
+  "releases": [
+   {
+    "name": "8.0",
+    "eolFrom": "2030-10-21",
+    "latest": null
+   },
+   {
+    "name": "7.4",
+    "eolFrom": "2028-11-11",
+    "latest": null
+   }
+  ]
+ }
+}

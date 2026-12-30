@@ -1,0 +1,21 @@
+{
+ "result": {
+  "name": "postgresql",
+  "releases": [
+   {
+    "name": "17",
+    "eolFrom": "2029-11-08",
+    "latest": {
+     "name": "17.12"
+    }
+   },
+   {
+    "name": "16",
+    "eolFrom": "2028-11-09",
+    "latest": {
+     "name": "16.16"
+    }
+   }
+  ]
+ }
+}

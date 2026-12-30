@@ -89,5 +89,47 @@
     "caminho": "seed-skills/istqb-test-design-techniques",
     "licenca": "MIT",
     "full_depth": true
+  },
+  "finding-triage": {
+    "repo": "briiirussell/cybersecurity-skills",
+    "caminho": "skills/finding-triage",
+    "licenca": "MIT",
+    "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+    "sha256": "2ecb0066b3fe0196f8db00b32feffd072938a3af6d2ba69274d926796e322eda"
+  },
+  "threat-modeling": {
+    "repo": "briiirussell/cybersecurity-skills",
+    "caminho": "skills/threat-modeling",
+    "licenca": "MIT",
+    "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+    "sha256": "60cfe8e3e3ea6f89cf1a796e7acdf2f21007bd34f913735cc9ff01887ede67f0"
+  },
+  "vuln-research": {
+    "repo": "briiirussell/cybersecurity-skills",
+    "caminho": "skills/vuln-research",
+    "licenca": "MIT",
+    "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+    "sha256": "cb6aff7e8280135200fd7361498241ac0c28d57dd2e196f99cd4e8ec1ab24ff2"
+  },
+  "firewall-review": {
+    "repo": "transilienceai/communitytools",
+    "caminho": "skills/firewall-review",
+    "licenca": "MIT",
+    "commit": "95fdc128af4ca1ae16b3226f9430f1bad97b0656",
+    "sha256": "8ed32fb5a4c549671e5dabe6093766ae3a64e06e9f8ed206ec9c2f4250859bd1"
+  },
+  "hardening-linux-endpoint-with-cis-benchmark": {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "caminho": "skills/hardening-linux-endpoint-with-cis-benchmark",
+    "licenca": "Apache-2.0",
+    "commit": "80a9124e68d28cf604bf14972b7f9a6691253e73",
+    "sha256": "8405de131fe3d4c3f100299278f08e8327d87eb5fdda2cceaa23f36a880085fa"
+  },
+  "hardening-docker-containers-for-production": {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "caminho": "skills/hardening-docker-containers-for-production",
+    "licenca": "Apache-2.0",
+    "commit": "80a9124e68d28cf604bf14972b7f9a6691253e73",
+    "sha256": "74d4f8055db0440b3faefc8e6612d6cd60a790a43d3ae21ba20bb06667dc7d28"
   }
 }

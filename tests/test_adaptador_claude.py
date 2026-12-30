@@ -36,13 +36,13 @@ def frontmatter(texto):
 
 
 class TestAdaptadorClaude(unittest.TestCase):
-    def test_marketplace_4_plugins(self):
+    def test_marketplace_5_plugins(self):
         saida = Path(tempfile.mkdtemp())
         claude.gerar(esquema.carregar_todos(RAIZ / "agentes"), RAIZ / "skills", saida)
         m = json.loads((saida / ".claude-plugin/marketplace.json").read_text())
         self.assertEqual(m["name"], "stanlee")
-        self.assertEqual(len(m["plugins"]), 4)
-        self.assertEqual(len(list(saida.glob("stanlee-*/agents/*.md"))), 19)
+        self.assertEqual(len(m["plugins"]), 5)
+        self.assertEqual(len(list(saida.glob("stanlee-*/agents/*.md"))), 23)
 
     def test_tools_mapeadas(self):
         fm = frontmatter(claude.agente_md(ag("heroi-a", capacidades=["leitura", "shell"]), {}))

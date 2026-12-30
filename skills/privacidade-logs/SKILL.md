@@ -93,7 +93,7 @@ Qualquer um destes: **para, não conclui, não contorna.**
 ```
 Apoio              : PARA ao encontrar questão de privacidade
      ↓               (devolve no relatório final: o achado, o campo, onde apareceu)
-iron-man      : analisa, filtra, decide se procede
+Chefe do domínio   : analisa, filtra, decide se procede
      ↓               leva à pessoa o PROBLEMA e a SOLUÇÃO técnica proposta
 Humano responsável : parecer de privacidade
 ```

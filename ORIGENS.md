@@ -19,3 +19,7 @@ Skills de terceiro não ficam no repo: estão em dependencias.json, com a fonte 
 | hardening-ci | — | — | própria | neutra-propria | skills/hardening-ci |
 | documentacao-visual-as-is | — | — | própria | neutra-propria | skills/documentacao-visual-as-is |
 | auditoria-qa-interface | — | — | própria | neutra-propria | skills/auditoria-qa-interface |
+| catalogo-versoes | — | — | própria | neutra-propria | skills/catalogo-versoes |
+| fontes-cve | — | — | própria | neutra-propria | skills/fontes-cve |
+| hardening-infra | — | — | própria | neutra-propria | skills/hardening-infra |
+| proposta-pentest | — | — | própria | neutra-propria | skills/proposta-pentest |

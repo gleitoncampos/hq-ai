@@ -1,0 +1,72 @@
+{
+  "fortios": {
+    "cpe": "cpe:2.3:o:fortinet:fortios",
+    "palavra": "FortiOS",
+    "partes": 3,
+    "fabricante": "fortinet",
+    "url_fabricante": "https://fortiguard.fortinet.com/psirt",
+    "endoflife": "fortios"
+  },
+  "mongodb": {
+    "cpe": "cpe:2.3:a:mongodb:mongodb",
+    "partes": 3,
+    "fabricante": "manual",
+    "url_fabricante": "https://www.mongodb.com/resources/products/alerts",
+    "endoflife": "mongodb"
+  },
+  "opensearch": {
+    "cpe": "cpe:2.3:a:amazon:opensearch",
+    "palavra": "OpenSearch",
+    "partes": 3,
+    "ghsa": [
+      {"repo": "opensearch-project/OpenSearch", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/security", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/alerting", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/anomaly-detection", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/notifications", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/observability", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/reporting", "pacote": "(?i)^(?!opensearch[ -]?dashboards$|/dashboards-reports/\\S*$)"},
+      {"repo": "opensearch-project/security-analytics", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"},
+      {"repo": "opensearch-project/sql", "pacote": "(?i)^(?!opensearch[ -]?dashboards$)"}
+    ],
+    "url_fabricante": "https://github.com/opensearch-project/security/security/advisories",
+    "endoflife": "opensearch"
+  },
+  "graylog": {
+    "cpe": "cpe:2.3:a:graylog:graylog",
+    "palavra": "Graylog",
+    "partes": 3,
+    "ghsa": [
+      {"repo": "Graylog2/graylog2-server", "pacote": "(?i)^(?!graylog[ -]?forwarder$)"}
+    ],
+    "url_fabricante": "https://github.com/Graylog2/graylog2-server/security/advisories",
+    "endoflife": "graylog"
+  },
+  "postgresql": {
+    "cpe": "cpe:2.3:a:postgresql:postgresql",
+    "partes": 2,
+    "fabricante": "manual",
+    "url_fabricante": "https://www.postgresql.org/support/security/",
+    "endoflife": "postgresql"
+  },
+  "ubuntu": {
+    "fabricante": "manual",
+    "url_fabricante": "https://ubuntu.com/security/notices",
+    "endoflife": "ubuntu"
+  },
+  "debian": {
+    "fabricante": "manual",
+    "url_fabricante": "https://security-tracker.debian.org/tracker/",
+    "endoflife": "debian"
+  },
+  "alpine": {
+    "fabricante": "manual",
+    "url_fabricante": "https://security.alpinelinux.org/",
+    "endoflife": "alpine-linux"
+  },
+  "amazon-linux": {
+    "fabricante": "manual",
+    "url_fabricante": "https://alas.aws.amazon.com/",
+    "endoflife": "amazon-linux"
+  }
+}

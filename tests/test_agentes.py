@@ -14,10 +14,22 @@ NOMES = {
     "living-tribunal", "mister-fantastic", "scarlet-witch", "she-hulk",
     "shuri", "taskmaster", "ultron", "war-machine",
     "watcher", "wong",
+    "black-cat", "luke-cage", "nick-fury", "sage",
 }
 PREFIXO_PLUGIN = re.compile(r"\b[a-z]+-[a-z]+:[a-z-]+\b")
 NIVEIS_RODADA2 = {
     "bishop": "forte", "howard-the-duck": "rapido", "shuri": "rapido", "she-hulk": "medio",
+}
+
+SKILLS_SEGURANCA = {
+    "nick-fury": ({"caveman", "protocolo-agentes", "roteamento-agentes", "finding-triage",
+                   "verification-before-completion"}, {"threat-modeling"}),
+    "sage": ({"caveman", "protocolo-agentes", "catalogo-versoes", "fontes-cve"},
+             {"vuln-research", "privacidade-logs"}),
+    "luke-cage": ({"caveman", "protocolo-agentes", "hardening-infra"},
+                  {"firewall-review", "hardening-linux-endpoint-with-cis-benchmark",
+                   "hardening-docker-containers-for-production"}),
+    "black-cat": ({"caveman", "protocolo-agentes", "proposta-pentest"}, set()),
 }
 
 
@@ -25,10 +37,10 @@ class TestAgentes(unittest.TestCase):
     def setUp(self):
         self.agentes = esquema.carregar_todos(RAIZ / "agentes")
 
-    def test_19_agentes(self):
+    def test_23_agentes(self):
         nomes = [a.nome for a in self.agentes]
-        self.assertEqual(len(nomes), 19)
-        self.assertEqual(len(set(nomes)), 19)
+        self.assertEqual(len(nomes), 23)
+        self.assertEqual(len(set(nomes)), 23)
         self.assertEqual(set(nomes), NOMES)
 
     def test_esquema_todos(self):
@@ -53,6 +65,71 @@ class TestAgentes(unittest.TestCase):
         ):
             with self.subTest(frase=frase):
                 self.assertIn(frase, corpo)
+
+    def test_seguranca_capacidades(self):
+        por_nome = {a.nome: a for a in self.agentes}
+        self.assertEqual(set(por_nome["black-cat"].capacidades), {"leitura", "rede"})
+        self.assertEqual(set(por_nome["luke-cage"].capacidades), {"leitura", "rede"})
+        self.assertEqual(set(por_nome["sage"].capacidades), {"leitura", "escrita", "shell", "rede"})
+        self.assertEqual(set(por_nome["nick-fury"].capacidades), {"leitura", "escrita", "despacho"})
+
+    def test_seguranca_skills(self):
+        for a in self.agentes:
+            if a.dominio == "seguranca":
+                with self.subTest(agente=a.nome):
+                    self.assertEqual((set(a.skills), set(a.skills_sob_demanda)), SKILLS_SEGURANCA[a.nome])
+
+    def test_chefes_despacham_nick_fury(self):
+        chefes = {a.nome for a in self.agentes if "nick-fury" in a.despacha}
+        self.assertEqual(chefes, {"iron-man", "living-tribunal", "mister-fantastic", "scarlet-witch"})
+
+    def test_seguranca_luke_cage_sem_limpador_para_outros_formatos(self):
+        corpo = {a.nome: a.corpo for a in self.agentes}["luke-cage"]
+        self.assertNotIn("--formato", corpo)
+        self.assertIn("**Não peça, não abra e não busque nesses\narquivos, com ou sem a marca**, e não mande rodar o "
+                      "limpador neles.", corpo)
+
+    def test_seguranca_dado_pessoal_no_export(self):
+        corpo = {a.nome: a.corpo for a in self.agentes}["luke-cage"]
+        self.assertIn("Dado pessoal no arquivo (nome, e-mail, telefone): cite só a linha, nunca o valor.", corpo)
+        skill = (RAIZ / "skills" / "hardening-infra" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("- dado pessoal: o script não tira e-mail, telefone nem nome de usuário;", skill)
+
+    def test_seguranca_idade_da_medicao_sem_substituicao(self):
+        # o Claude Code recusa comando com outro comando dentro
+        secao = (RAIZ / "skills" / "catalogo-versoes" / "SKILL.md").read_text(encoding="utf-8").split("## 4.")[1]
+        self.assertIn('`date -u -d "<medido em> +30 days" +%F`', secao)
+        self.assertIn("`date +%F`", secao)
+        self.assertNotIn("$(", secao)
+
+    def test_seguranca_ficha_so_com_autorizacao(self):
+        corpo = {a.nome: a.corpo for a in self.agentes}["black-cat"]
+        skill = (RAIZ / "skills" / "proposta-pentest" / "SKILL.md").read_text(encoding="utf-8")
+        for texto in (corpo, skill):
+            self.assertIn("**Sem dono ou sem autorização válida, a ficha do ARTEX não sai.**", texto)
+            self.assertIn("`references/artex.md`", texto)
+
+    def test_seguranca_kev_por_conferir_a_vista(self):
+        corpo = {a.nome: a.corpo for a in self.agentes}
+        self.assertIn("Aviso `conferir` que está em KEV sai na linha `Avisos`", corpo["sage"])
+        saida = corpo["nick-fury"].split("## Formato de saída")[1]
+        self.assertLess(saida.index("em KEV e por conferir"), saida.index("Um item por linha"))
+
+    def test_seguranca_apoio_nao_despacha(self):
+        apoios = {a.nome: a.despacha for a in self.agentes if a.dominio == "seguranca" and a.papel == "apoio"}
+        self.assertEqual(apoios, {"black-cat": [], "luke-cage": [], "sage": []})
+
+    def test_seguranca_frases(self):
+        corpo = {a.nome: a.corpo for a in self.agentes}
+        for nome, frases in {
+            "sage": ("`VULNERÁVEL`", "`NENHUM AVISO ENCONTRADO`", "`INCONCLUSIVO`", "`MEDIÇÃO VENCIDA`"),
+            "black-cat": ("`NÃO EXECUTAR`",),
+            "luke-cage": ("`# stanlee: export limpo v1`",),
+            "nick-fury": ("Track*", "Attend", "Act"),
+        }.items():
+            for frase in frases:
+                with self.subTest(agente=nome, frase=frase):
+                    self.assertIn(frase, corpo[nome])
 
 
 if __name__ == "__main__":

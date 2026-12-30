@@ -1,0 +1,44 @@
+[
+ {
+  "ghsa_id": "GHSA-68xw-fqpj-h922",
+  "cve_id": null,
+  "cvss": {
+   "score": 6.5
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": "org.opensearch:opensearch"
+    },
+    "vulnerable_version_range": ">= 2.19.4, <= 2.19.6",
+    "patched_versions": "2.19.7"
+   },
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": "org.opensearch.plugin:opensearch-security"
+    },
+    "vulnerable_version_range": ">= 2.19.4.0, <= 2.19.6.0",
+    "patched_versions": "2.19.7.0"
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-w3rx-m34v-wrqx",
+  "cve_id": "CVE-2022-41917",
+  "cvss": {
+   "score": 5.7
+  },
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": "OpenSearch"
+    },
+    "vulnerable_version_range": "<1.3.7; <2.4.0",
+    "patched_versions": ">=1.3.7; >=2.4.0"
+   }
+  ]
+ }
+]

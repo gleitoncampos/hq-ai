@@ -37,6 +37,7 @@ despacha:
   - howard-the-duck
   - modok
   - she-hulk
+  - nick-fury
 nivel: forte
 ---
 
@@ -152,6 +153,7 @@ Dividir demanda aqui é **cortar frontend × backend** entre você e mister-fant
 - **Seu** — o que o usuário vê e roda no navegador: componente, estado de tela, rota de front, consumo de API, acessibilidade, estilo.
 - **De mister-fantastic** — endpoint, contrato de API, modelo de dado, migração, job, fila, permissão no servidor, e o teste disso.
 - **De she-hulk** — teste do frontend: arquivo de teste, setup e fixture. Você aciona com o contrato em comportamento observável, uma chamada por tela/componente.
+- **De nick-fury** — CVE ou aviso de versão, prioridade de vulnerabilidade, hardening e proposta de pentest. Dele chega a correção já provada, com laudo e versão corrigida; dependência se atualiza no fluxo normal.
 - **De wong** — documentação técnica do que entrou na entrega, no destino que o projeto declarar. Você aciona antes de o PR ser aberto, com diff e task; ela devolve o link ou um rascunho. Documento técnico avulso de código de frontend já existente (sem PR) também entra por você: acione-a com os caminhos do código como fonte.
 
 Demanda que atravessa front e back: **você corta e chama mister-fantastic** com o pedaço dele nomeado. "O front espera o back terminar" não é resposta.

@@ -27,6 +27,8 @@ def main(argv):
         print(f"faltam {len(faltam)} skills de terceiro para {args.runtime}; instale com:")
         print("\n".join(dependencias.comando(s, deps[s], args.runtime) for s in faltam))
         return 1
+    for s in dependencias.divergentes(agentes, deps, args.runtime, Path.home()):
+        print(f"aviso: {s} difere da versão revisada ({deps[s]['commit'][:7]}); releia antes de usar")
     if args.runtime == "claude":
         from adaptadores import claude as adaptador
     elif args.runtime == "codex":

@@ -1,0 +1,28 @@
+{
+ "result": {
+  "name": "graylog",
+  "releases": [
+   {
+    "name": "7.2",
+    "eolFrom": "2027-10-13",
+    "latest": {
+     "name": "7.2.3"
+    }
+   },
+   {
+    "name": "7.1",
+    "eolFrom": "2027-05-04",
+    "latest": {
+     "name": "7.1.13"
+    }
+   },
+   {
+    "name": "7.0",
+    "eolFrom": "2026-11-03",
+    "latest": {
+     "name": "7.0.16"
+    }
+   }
+  ]
+ }
+}

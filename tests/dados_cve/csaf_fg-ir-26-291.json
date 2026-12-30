@@ -1,0 +1,30 @@
+{
+ "document": {
+  "tracking": {
+   "id": "FG-IR-26-291"
+  }
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2026-149133",
+   "product_status": {
+    "known_affected": [
+     "FortiOS >=8.0.0|<=8.0.3"
+    ],
+    "known_not_affected": [
+     "FortiOS-upcoming  8.0.4",
+     "FortiOS/ 7.6 all versions",
+     "FortiOS/ 7.4 all versions",
+     "FortiOS/ 7.2 all versions"
+    ]
+   },
+   "scores": [
+    {
+     "cvss_v3": {
+      "baseScore": 7.5
+     }
+    }
+   ]
+  }
+ ]
+}

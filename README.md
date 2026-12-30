@@ -2,7 +2,7 @@
 
 Este é o StanLee; o repositório se chama `hq-ai`.
 
-Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 19 agentes, divididos em 4 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
+Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 23 agentes, divididos em 5 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
 
 - `agentes/<dominio>/<nome>.md`: definição neutra de cada agente (ver `ESQUEMA.md`).
 - `skills/<skill>/SKILL.md`: skills próprias no padrão Agent Skills (ver `ORIGENS.md`).
@@ -20,7 +20,7 @@ As skills de terceiro não vêm neste repo: instale da fonte original. O `script
 
 `npx skills add <repo> --skill <skill> -g -a <claude-code|codex|kiro-cli> -y`, mais as flags extras da tabela.
 
-⚠️ `npx skills add` instala o HEAD de cada fonte original, sem versão fixada: revise a skill antes de instalar.
+⚠️ `npx skills add` instala o HEAD de cada fonte original, sem versão fixada: revise a skill antes de instalar. A exceção são as skills com `commit` e `sha256` em `dependencias.json`, já revisadas: instale com `<repo>@<commit>`, como nos comandos que o `scripts/gerar.py` mostra; se a cópia instalada diferir da revisada, ele avisa e segue.
 
 | runtime | `-a` | instala em |
 |---|---|---|
@@ -50,6 +50,12 @@ No Kiro, cada agente leva um resource `skill://~/.agents/skills/<s>/SKILL.md` pa
 | `react-testing` | affaan-m/ECC | MIT | — |
 | `terraform-skill` | antonbabenko/terraform-skill | Apache-2.0 | — |
 | `istqb-test-design-techniques` | PramodDutta/qaskills | MIT | `--full-depth` |
+| `finding-triage` | briiirussell/cybersecurity-skills | MIT | — |
+| `threat-modeling` | briiirussell/cybersecurity-skills | MIT | — |
+| `vuln-research` | briiirussell/cybersecurity-skills | MIT | — |
+| `firewall-review` | transilienceai/communitytools | MIT | — |
+| `hardening-linux-endpoint-with-cis-benchmark` | mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 | — |
+| `hardening-docker-containers-for-production` | mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 | — |
 
 ## Agentes
 
@@ -76,6 +82,10 @@ Cada agente tem nome de personagem Marvel; a função está na `descricao`.
 | jessica-jones | qualidade | causa-raiz |
 | living-tribunal | qualidade | qualidade |
 | taskmaster | qualidade | plano-testes |
+| black-cat | seguranca | proposta-pentest |
+| luke-cage | seguranca | hardening-infra |
+| nick-fury | seguranca | seguranca |
+| sage | seguranca | vulnerabilidade |
 
 ## Aviso
 

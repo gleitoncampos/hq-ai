@@ -1,0 +1,142 @@
+{
+ "vulns": [
+  {
+   "id": "UBUNTU-CVE-2024-13176",
+   "upstream": [
+    "CVE-2024-13176"
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:22.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.2-0ubuntu1.19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:24.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.13-0ubuntu3.5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UBUNTU-CVE-2024-6119",
+   "upstream": [
+    "CVE-2024-6119"
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:22.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.2-0ubuntu1.18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:24.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.13-0ubuntu3.4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UBUNTU-CVE-2025-15467",
+   "upstream": [
+    "CVE-2025-15467"
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:22.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.2-0ubuntu1.21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "package": {
+      "name": "openssl",
+      "ecosystem": "Ubuntu:24.04:LTS"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.13-0ubuntu3.7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

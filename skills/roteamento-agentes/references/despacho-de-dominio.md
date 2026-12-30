@@ -12,7 +12,7 @@ ficam alcançáveis. **O alcance é técnico; o que segue é conduta** — o que
 Três grupos:
 
 1. **os chefes dos outros domínios** — `scarlet-witch` e `mister-fantastic`
-   (Desenvolvimento), `living-tribunal` (Qualidade), `iron-man` (Infraestrutura) — **todos se
+   (Desenvolvimento), `living-tribunal` (Qualidade), `iron-man` (Infraestrutura), `nick-fury` (Segurança) — **todos se
    alcançam nos dois sentidos**;
 2. **o núcleo obrigatório** — `modok`, `howard-the-duck` e `legion`, presentes em qualquer instalação;
 3. **os próprios apoios**, quando o domínio tiver.
@@ -65,6 +65,7 @@ Não vale para trabalho que já é sobre o código — implementar, corrigir, re
 | Domínio | Chefe | Apoios | O que "dividir a demanda" significa |
 |---|---|---|---|
 | Infraestrutura | `iron-man` | 8 | dividir de verdade, e o ciclo inteiro volta ao chefe |
+| Segurança | `nick-fury` | `sage`, `luke-cage`, `black-cat` | consulta, hardening e proposta de pentest separados; o chefe prioriza, e a mudança em ambiente passa pelo `iron-man` |
 | Qualidade | `living-tribunal` | `jessica-jones`, `taskmaster` | plano e execução separados quando houver quem; senão, amostra declarada |
 | Desenvolvimento | `scarlet-witch`, `mister-fantastic` | `she-hulk`, `wong` | **dois chefes.** Corte frontend × backend; `she-hulk` é apoio só do frontend; `wong` é dos dois (doc técnica antes do PR) |
 
