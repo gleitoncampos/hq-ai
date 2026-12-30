@@ -93,6 +93,16 @@ class TestAgentes(unittest.TestCase):
         self.assertIn("parecer jurídico ou de conformidade", por_nome["daredevil"].descricao)
         self.assertIn("`LACUNA FACTUAL: ", por_nome["daredevil"].corpo)
 
+    def test_instancia_de_si_exige_prova_de_despacho(self):
+        # Kiro, 2026-12-30: daredevil em multiagent relatou crítico e árbitro sem nenhuma chamada de subagente.
+        por_nome = {a.nome: a for a in self.agentes}
+        for nome in ("ben-urich", "daredevil"):
+            with self.subTest(nome=nome):
+                corpo = " ".join(por_nome[nome].corpo.split())
+                self.assertIn("**Prova de despacho:** só conta como instância a chamada real", corpo)
+                self.assertIn("Em `multiagent` pedido explicitamente, a falha vira bloqueio declarado.", corpo)
+                self.assertIn("ou bloqueio declarado, se `multiagent` foi pedido e não houve despacho", corpo)
+
     def test_chefes_despacham_pesquisa_adversarial(self):
         chefes = {a.nome for a in self.agentes if a.papel == "chefe"}
         for alvo in ("ben-urich", "daredevil"):
