@@ -9,7 +9,7 @@ Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 23 agen
 - `dependencias.json`: skills de terceiro, instaladas da fonte original (ver [Dependências](#dependências)).
 - `apoio-despachos.json`: despachos permitidos a agente de apoio.
 - `guardas/`: hooks de segurança.
-- `scripts/gerar.py --runtime claude|codex|kiro --saida DIR`: gera os adaptadores.
+- `scripts/gerar.py --runtime claude|codex|kiro --saida DIR`: gera os adaptadores. Lista o que gerou em `DIR/.stanlee-gerado` e, ao regenerar, apaga só o que a geração anterior listou e esta não gerou.
 - `scripts/verificar.py`: gate de termos.
 - `instalacao/<runtime>.md`: como instalar em cada runtime.
 - `CONTRIBUTING.md`: como contribuir e o gate público (testes, esquema e roteamento).

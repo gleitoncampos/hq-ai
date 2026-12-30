@@ -1,14 +1,42 @@
 #!/usr/bin/env python3
 """Gera os adaptadores de runtime. Uso: gerar.py --runtime claude|codex|kiro --saida DIR"""
 import argparse
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+MANIFESTO = ".stanlee-gerado"
 sys.path.insert(0, str(RAIZ / "scripts"))
 sys.path.insert(0, str(RAIZ))
 import dependencias  # noqa: E402
 import esquema  # noqa: E402
+
+
+def sincronizar(gerar, saida):
+    """Gera em pasta vazia e copia para `saida`; apaga o que a geração anterior criou e esta não.
+
+    Só apaga caminho listado no manifesto da geração anterior: arquivo de terceiro em `saida` fica.
+    """
+    saida = Path(saida)
+    manifesto = saida / MANIFESTO
+    antigos = set(manifesto.read_text(encoding="utf-8").splitlines()) if manifesto.is_file() else set()
+    with tempfile.TemporaryDirectory() as tmp:
+        gerar(Path(tmp))
+        novos = sorted(p.relative_to(tmp).as_posix() for p in Path(tmp).rglob("*") if p.is_file())
+        for r in novos:
+            (saida / r).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(Path(tmp) / r, saida / r)
+    for r in sorted(antigos - set(novos) - {""}):
+        alvo = saida / r
+        if alvo.is_file() and saida.resolve() in alvo.resolve().parents:
+            alvo.unlink()
+            for pasta in alvo.parents:
+                if pasta == saida or any(pasta.iterdir()):
+                    break
+                pasta.rmdir()
+    manifesto.write_text("".join(f"{r}\n" for r in novos), encoding="utf-8")
 
 
 def main(argv):
@@ -35,7 +63,7 @@ def main(argv):
         from adaptadores import codex as adaptador
     else:
         from adaptadores import kiro as adaptador
-    adaptador.gerar(agentes, RAIZ / "skills", Path(args.saida))
+    sincronizar(lambda destino: adaptador.gerar(agentes, RAIZ / "skills", destino), args.saida)
     print(f"{len(agentes)} agentes gerados para {args.runtime} em {args.saida}")
     return 0
 
