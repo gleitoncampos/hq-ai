@@ -135,11 +135,15 @@
   "deep-research-pro": {
     "repo": "gleitoncampos/deep-research-pro",
     "caminho": "skills/deep-research-pro",
-    "licenca": "MIT"
+    "licenca": "MIT",
+    "commit": "de28f0d3bbe535b1a9b5a675a550f0679e435d0a",
+    "sha256": "4ea12456a5abf32384857cd13f34eb127edb8913d92406e55aafb78790ac3814"
   },
   "adversarial-analysis-pro": {
     "repo": "gleitoncampos/adversarial-analysis-pro",
     "caminho": ".",
-    "licenca": "MIT"
+    "licenca": "MIT",
+    "commit": "3aa43cf59ed06f24ea3e2fbf6950573f7422eb44",
+    "sha256": "3a6f6403221dcf1e779104fc4529decac45a0063b4b0ab793fa92cc3501e9c29"
   }
 }

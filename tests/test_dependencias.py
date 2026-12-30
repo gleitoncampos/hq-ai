@@ -24,7 +24,8 @@ class TestDependencias(unittest.TestCase):
 
     def test_revisadas_tem_commit_e_hash(self):
         novas = {"finding-triage", "threat-modeling", "vuln-research", "firewall-review",
-                 "hardening-linux-endpoint-with-cis-benchmark", "hardening-docker-containers-for-production"}
+                 "hardening-linux-endpoint-with-cis-benchmark", "hardening-docker-containers-for-production",
+                 "deep-research-pro", "adversarial-analysis-pro"}
         self.assertEqual({s for s, d in DEPS.items() if "commit" in d or "sha256" in d}, novas)
         for s in novas:
             self.assertRegex(DEPS[s]["commit"], r"^[0-9a-f]{40}$")
