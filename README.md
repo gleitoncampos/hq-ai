@@ -2,7 +2,7 @@
 
 Este é o StanLee; o repositório se chama `hq-ai`.
 
-Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 23 agentes, divididos em 5 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
+Um ecossistema de agentes de IA, neutro e agnóstico de runtime. Ele tem 25 agentes, divididos em 5 domínios, e cada um traz suas skills. Tudo é escrito uma vez, numa fonte neutra, e os adaptadores geram a versão de cada runtime.
 
 - `agentes/<dominio>/<nome>.md`: definição neutra de cada agente (ver `ESQUEMA.md`).
 - `skills/<skill>/SKILL.md`: skills próprias no padrão Agent Skills (ver `ORIGENS.md`).
@@ -56,6 +56,8 @@ No Kiro, cada agente leva um resource `skill://~/.agents/skills/<s>/SKILL.md` pa
 | `firewall-review` | transilienceai/communitytools | MIT | — |
 | `hardening-linux-endpoint-with-cis-benchmark` | mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 | — |
 | `hardening-docker-containers-for-production` | mukul975/Anthropic-Cybersecurity-Skills | Apache-2.0 | — |
+| `deep-research-pro` | gleitoncampos/deep-research-pro | MIT | — |
+| `adversarial-analysis-pro` | gleitoncampos/adversarial-analysis-pro | MIT | — |
 
 ## Agentes
 
@@ -76,6 +78,8 @@ Cada agente tem nome de personagem Marvel; a função está na `descricao`.
 | ultron | infra | rede |
 | war-machine | infra | iac |
 | watcher | infra | observabilidade |
+| ben-urich | nucleo | pesquisa |
+| daredevil | nucleo | analise-adversarial |
 | howard-the-duck | nucleo | custo |
 | legion | nucleo | memoria |
 | modok | nucleo | medicao |

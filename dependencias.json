@@ -131,5 +131,15 @@
     "licenca": "Apache-2.0",
     "commit": "80a9124e68d28cf604bf14972b7f9a6691253e73",
     "sha256": "74d4f8055db0440b3faefc8e6612d6cd60a790a43d3ae21ba20bb06667dc7d28"
+  },
+  "deep-research-pro": {
+    "repo": "gleitoncampos/deep-research-pro",
+    "caminho": ".",
+    "licenca": "MIT"
+  },
+  "adversarial-analysis-pro": {
+    "repo": "gleitoncampos/adversarial-analysis-pro",
+    "caminho": ".",
+    "licenca": "MIT"
   }
 }

@@ -42,7 +42,7 @@ class TestAdaptadorClaude(unittest.TestCase):
         m = json.loads((saida / ".claude-plugin/marketplace.json").read_text())
         self.assertEqual(m["name"], "stanlee")
         self.assertEqual(len(m["plugins"]), 5)
-        self.assertEqual(len(list(saida.glob("stanlee-*/agents/*.md"))), 23)
+        self.assertEqual(len(list(saida.glob("stanlee-*/agents/*.md"))), 25)
 
     def test_tools_mapeadas(self):
         fm = frontmatter(claude.agente_md(ag("heroi-a", capacidades=["leitura", "shell"]), {}))
@@ -83,6 +83,22 @@ class TestAdaptadorClaude(unittest.TestCase):
         claude.gerar(agentes, RAIZ / "skills", saida)
         topologia = json.loads((saida / "stanlee-nucleo/hooks/topologia.json").read_text())
         self.assertEqual(topologia, {a.nome: a.despacha for a in agentes})
+
+    def test_instancia_de_si_herda_recorte(self):
+        saida = Path(tempfile.mkdtemp())
+        agentes = esquema.carregar_todos(RAIZ / "agentes")
+        claude.gerar(agentes, RAIZ / "skills", saida)
+        dd = frontmatter((saida / "stanlee-nucleo/agents/daredevil.md").read_text())["tools"].split(", ")
+        bu = frontmatter((saida / "stanlee-nucleo/agents/ben-urich.md").read_text())["tools"].split(", ")
+        for t in ("Write", "Edit", "Bash", "WebFetch", "WebSearch"):
+            self.assertNotIn(t, dd)
+        self.assertEqual([t for t in dd if t.startswith("Agent")], ["Agent(stanlee-nucleo:daredevil)"])
+        for t in ("WebFetch", "WebSearch", "Write"):
+            self.assertIn(t, bu)
+        self.assertNotIn("Bash", bu)
+        self.assertEqual([t for t in bu if t.startswith("Agent")], ["Agent(stanlee-nucleo:ben-urich)"])
+        topologia = json.loads((saida / "stanlee-nucleo/hooks/topologia.json").read_text())
+        self.assertEqual((topologia["ben-urich"], topologia["daredevil"]), (["ben-urich"], ["daredevil"]))
 
     def test_marketplace_tem_description(self):
         saida = Path(tempfile.mkdtemp())

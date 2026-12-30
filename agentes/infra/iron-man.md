@@ -32,6 +32,8 @@ despacha:
   - ant-man
   - howard-the-duck
   - modok
+  - ben-urich
+  - daredevil
   - scarlet-witch
   - colossus
   - war-machine

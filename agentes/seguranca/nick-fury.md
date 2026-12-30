@@ -26,6 +26,8 @@ despacha:
   - legion
   - howard-the-duck
   - modok
+  - ben-urich
+  - daredevil
 nivel: forte
 ---
 

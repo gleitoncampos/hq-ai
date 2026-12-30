@@ -15,6 +15,7 @@ NOMES = {
     "shuri", "taskmaster", "ultron", "war-machine",
     "watcher", "wong",
     "black-cat", "luke-cage", "nick-fury", "sage",
+    "ben-urich", "daredevil",
 }
 PREFIXO_PLUGIN = re.compile(r"\b[a-z]+-[a-z]+:[a-z-]+\b")
 NIVEIS_RODADA2 = {
@@ -37,10 +38,10 @@ class TestAgentes(unittest.TestCase):
     def setUp(self):
         self.agentes = esquema.carregar_todos(RAIZ / "agentes")
 
-    def test_23_agentes(self):
+    def test_25_agentes(self):
         nomes = [a.nome for a in self.agentes]
-        self.assertEqual(len(nomes), 23)
-        self.assertEqual(len(set(nomes)), 23)
+        self.assertEqual(len(nomes), 25)
+        self.assertEqual(len(set(nomes)), 25)
         self.assertEqual(set(nomes), NOMES)
 
     def test_esquema_todos(self):
@@ -82,6 +83,21 @@ class TestAgentes(unittest.TestCase):
     def test_chefes_despacham_nick_fury(self):
         chefes = {a.nome for a in self.agentes if "nick-fury" in a.despacha}
         self.assertEqual(chefes, {"iron-man", "living-tribunal", "mister-fantastic", "scarlet-witch"})
+
+    def test_pesquisa_adversarial_recorte(self):
+        por_nome = {a.nome: a for a in self.agentes}
+        self.assertEqual(set(por_nome["ben-urich"].capacidades), {"leitura", "escrita", "rede", "despacho"})
+        self.assertEqual(set(por_nome["daredevil"].capacidades), {"leitura", "despacho"})
+        self.assertEqual(por_nome["ben-urich"].despacha, ["ben-urich"])
+        self.assertEqual(por_nome["daredevil"].despacha, ["daredevil"])
+        self.assertIn("parecer jurídico ou de conformidade", por_nome["daredevil"].descricao)
+        self.assertIn("`LACUNA FACTUAL: ", por_nome["daredevil"].corpo)
+
+    def test_chefes_despacham_pesquisa_adversarial(self):
+        chefes = {a.nome for a in self.agentes if a.papel == "chefe"}
+        for alvo in ("ben-urich", "daredevil"):
+            with self.subTest(alvo=alvo):
+                self.assertEqual({a.nome for a in self.agentes if alvo in a.despacha}, chefes | {alvo})
 
     def test_seguranca_luke_cage_sem_limpador_para_outros_formatos(self):
         corpo = {a.nome: a.corpo for a in self.agentes}["luke-cage"]

@@ -26,15 +26,28 @@ class TestAdaptadorKiro(unittest.TestCase):
         kiro.gerar(cls.agentes, RAIZ / "skills", cls.saida)
         cls.dir = cls.saida / ".kiro/agents"
 
-    def test_23_json_com_prompt(self):
+    def test_25_json_com_prompt(self):
         arquivos = list(self.dir.glob("*.json"))
-        self.assertEqual(len(arquivos), 23)
+        self.assertEqual(len(arquivos), 25)
         for p in arquivos:
             d = json.loads(p.read_text())
             self.assertEqual(d["name"], p.stem)
             self.assertTrue(d["description"])
             self.assertEqual(d["prompt"], f"file://./prompts/{p.stem}.md")
             self.assertTrue((self.dir / "prompts" / f"{p.stem}.md").is_file())
+
+    def test_instancia_de_si(self):
+        for nome in ("ben-urich", "daredevil"):
+            d = json.loads((self.dir / f"{nome}.json").read_text())
+            with self.subTest(agente=nome):
+                self.assertIn({"capability": "subagent", "match": [nome], "effect": "allow"},
+                              d["permissions"]["rules"])
+        bu = json.loads((self.dir / "ben-urich.json").read_text())["tools"]
+        dd = json.loads((self.dir / "daredevil.json").read_text())["tools"]
+        self.assertIn("web", bu)
+        self.assertNotIn("shell", bu)
+        for t in ("web", "shell", "write"):
+            self.assertNotIn(t, dd)
 
     def test_corpo_no_prompt(self):
         a = next(x for x in self.agentes if x.nome == "iron-man")

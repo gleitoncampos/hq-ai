@@ -19,8 +19,8 @@ DEPS = json.loads(ARQUIVO.read_text(encoding="utf-8")) if ARQUIVO.is_file() else
 
 
 class TestDependencias(unittest.TestCase):
-    def test_vinte_e_quatro(self):
-        self.assertEqual(len(DEPS), 24)
+    def test_vinte_e_seis(self):
+        self.assertEqual(len(DEPS), 26)
 
     def test_revisadas_tem_commit_e_hash(self):
         novas = {"finding-triage", "threat-modeling", "vuln-research", "firewall-review",

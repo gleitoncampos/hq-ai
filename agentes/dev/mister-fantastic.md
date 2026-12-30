@@ -25,6 +25,8 @@ despacha:
   - living-tribunal
   - howard-the-duck
   - modok
+  - ben-urich
+  - daredevil
   - scarlet-witch
   - she-hulk
   - nick-fury

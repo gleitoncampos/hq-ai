@@ -112,5 +112,99 @@ class TestVerificar(unittest.TestCase):
         self.assertEqual(self.rodar_permitindo()[0], 1)
 
 
+DEPS = """{
+  "caveman": {
+    "repo": "fulano/caveman",
+    "caminho": "."
+  },
+  "deep-research-pro": {
+    "repo": "fulano/deep-research-pro",
+    "caminho": "."
+  },
+  "adversarial-analysis-pro": {
+    "repo": "fulano/adversarial-analysis-pro",
+    "caminho": "."
+  }
+}
+"""
+README = """| skill | repo | licença | flags extras |
+|---|---|---|---|
+| `deep-research-pro` | fulano/deep-research-pro | MIT | — |
+| `adversarial-analysis-pro` | fulano/adversarial-analysis-pro | MIT | — |
+"""
+
+
+class TestEnderecoDasSkills(unittest.TestCase):
+    """O termo só passa no endereço das skills deep-research-pro e adversarial-analysis-pro."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self.tmp.name) / "repo"
+        self.raiz.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def escrever(self, deps=DEPS.replace("fulano/caveman", "outro/caveman"), readme=README, **extra):
+        (self.raiz / "dependencias.json").write_text(deps, encoding="utf-8")
+        (self.raiz / "README.md").write_text(readme, encoding="utf-8")
+        for nome, texto in extra.items():
+            (self.raiz / f"{nome}.md").write_text(texto, encoding="utf-8")
+
+    def commitar(self):
+        g = ["git", "-C", str(self.raiz)]
+        subprocess.run([*g, "init", "-q"], check=True)
+        subprocess.run([*g, "add", "-A"], check=True)
+        subprocess.run([*g, "-c", "user.name=x", "-c", "user.email=x@y.test", "commit", "-qm", "inicial"], check=True)
+
+    def test_endereco_liberado(self):
+        self.escrever()
+        self.assertEqual(rodar(self.raiz, ["fulano"]), (0, "0 ocorrências\n"))
+
+    def test_endereco_de_outra_skill_barrado(self):
+        self.escrever(deps=DEPS)
+        rc, out = rodar(self.raiz, ["fulano"])
+        self.assertEqual(rc, 1)
+        self.assertIn("dependencias.json:3: fulano", out)
+
+    def test_outro_campo_de_dependencias_barrado(self):
+        self.escrever(deps=DEPS.replace('"caminho": "."', '"caminho": "fulano"', 1))
+        self.assertEqual(rodar(self.raiz, ["fulano"])[0], 1)
+
+    def test_endereco_fora_da_celula_barrado(self):
+        for readme in (README.replace("| MIT | — |", "| fulano | — |", 1),
+                       README + "veja fulano/deep-research-pro\n",
+                       README.replace("| `deep-research-pro` |", "| `deep-research-pro` | x |", 1)):
+            with self.subTest(readme=readme):
+                self.escrever(readme=readme)
+                self.assertEqual(rodar(self.raiz, ["fulano"])[0], 1)
+
+    def test_endereco_em_outro_arquivo_barrado(self):
+        self.escrever(outro="fulano/deep-research-pro\n")
+        rc, out = rodar(self.raiz, ["fulano"])
+        self.assertEqual(rc, 1)
+        self.assertIn("outro.md:1: fulano", out)
+
+    def test_historico_liberado_so_no_endereco(self):
+        self.escrever()
+        self.commitar()
+        self.assertEqual(rodar(self.raiz, ["fulano"], "--historico")[0], 0)
+        self.escrever(outro="fulano/deep-research-pro\n")
+        self.commitar()
+        (self.raiz / "outro.md").unlink()
+        rc, out = rodar(self.raiz, ["fulano"], "--historico")
+        self.assertEqual(rc, 1)
+        self.assertIn("historico-diff", out)
+
+    def test_historico_mensagem_barrada(self):
+        self.escrever()
+        g = ["git", "-C", str(self.raiz)]
+        subprocess.run([*g, "init", "-q"], check=True)
+        subprocess.run([*g, "add", "-A"], check=True)
+        subprocess.run([*g, "-c", "user.name=x", "-c", "user.email=x@y.test", "commit", "-qm",
+                        "fulano/deep-research-pro"], check=True)
+        self.assertEqual(rodar(self.raiz, ["fulano"], "--historico")[0], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -55,6 +55,11 @@ class TestRoteamento(unittest.TestCase):
         self.assertTrue(any("apoio" in e for e in roteamento.verificar(ag)))
         self.assertEqual(roteamento.verificar(ag, {("heroi-a", "heroi-b")}), [])
 
+    def test_instancia_de_si_exige_aresta(self):
+        ag = montar([("heroi-a", "apoio", ["heroi-a"])])
+        self.assertIn("heroi-a: apoio despacha heroi-a sem aresta na origem", roteamento.verificar(ag))
+        self.assertEqual(roteamento.verificar(ag, {("heroi-a", "heroi-a")}), [])
+
     def test_topologia_igual_origem(self):
         frente = os.environ.get("STANLEE_FRENTE")
         if not frente:

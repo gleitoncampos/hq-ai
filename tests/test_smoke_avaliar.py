@@ -119,7 +119,7 @@ class TestParesDominios(unittest.TestCase):
     def test_pares_cobrem_dominios(self):
         pares = smoke_avaliar.ler_pares(RAIZ / "scripts" / "smoke_dominios.tsv")
         agentes = {a.nome: a for a in esquema.carregar_todos(RAIZ / "agentes")}
-        self.assertEqual(len(pares), 5)
+        self.assertEqual(len(pares), 8)
         cobertos = {d for d, _, _ in pares}
         cobertos |= {agentes[n].dominio for _, r, a in pares for n in (r, a)}
         self.assertEqual({a.dominio for a in agentes.values()} - cobertos, set())

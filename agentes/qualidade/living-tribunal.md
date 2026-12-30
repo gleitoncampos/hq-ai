@@ -23,6 +23,8 @@ despacha:
   - mister-fantastic
   - howard-the-duck
   - modok
+  - ben-urich
+  - daredevil
   - scarlet-witch
   - taskmaster
   - nick-fury

@@ -5,7 +5,8 @@ dado exato de um agente. A fonte de verdade das tools é o frontmatter do agente
 o que a tool faz e se é leitura ou escrita, nunca quantidade de tools (muda e o texto mente calado).
 
 **Despacho:** chefe alcança o que está em `despacho-de-dominio.md`, "Alcance padrão". Apoio não
-despacha, salvo `modok` → `howard-the-duck`: devolve a quem o acionou.
+despacha, salvo `modok` → `howard-the-duck` e a instância de si do `ben-urich` e do `daredevil`:
+devolve a quem o acionou.
 
 `caveman` e `protocolo-agentes` são transversais (quase todos carregam) e ficam omitidas.
 
@@ -16,6 +17,8 @@ despacha, salvo `modok` → `howard-the-duck`: devolve a quem o acionou.
 | `legion` | Sim — nota do projeto, spec/plano que um chefe entrega em anexos, item na caixa de entrada; nunca a área de revisão nem a lista de tarefas | — | `dossie-projeto` | Nota do projeto atualizada (retomada reescrita, o resto append); status consolidado |
 | `howard-the-duck` | Sim — só o registro de custo | — | `registro-custo` | Entrada no registro + veredito de custo |
 | `modok` | Não — entrega o pacote ao `howard-the-duck` | Sim | `medir-consumo`; sob demanda: `registro-custo` | Pacote de consumo (tokens brutos, ponderados, atividades por agente) |
+| `ben-urich` | Sim — notas, evidência e relatório só no caminho que quem aciona declarar | — | `deep-research-pro` | Relatório de pesquisa com conclusão calibrada, conflitos, lacunas e consumo |
+| `daredevil` | Não — ledger e relatório na resposta | — | `adversarial-analysis-pro` | Relatório adversarial com veredito calibrado e `LACUNA FACTUAL` quando faltar fato |
 
 ## Desenvolvimento
 

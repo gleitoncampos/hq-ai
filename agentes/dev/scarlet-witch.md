@@ -36,6 +36,8 @@ despacha:
   - mister-fantastic
   - howard-the-duck
   - modok
+  - ben-urich
+  - daredevil
   - she-hulk
   - nick-fury
 nivel: forte

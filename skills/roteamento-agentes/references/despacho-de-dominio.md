@@ -14,7 +14,7 @@ Três grupos:
 1. **os chefes dos outros domínios** — `scarlet-witch` e `mister-fantastic`
    (Desenvolvimento), `living-tribunal` (Qualidade), `iron-man` (Infraestrutura), `nick-fury` (Segurança) — **todos se
    alcançam nos dois sentidos**;
-2. **o núcleo obrigatório** — `modok`, `howard-the-duck` e `legion`, presentes em qualquer instalação;
+2. **o núcleo obrigatório** — `modok`, `howard-the-duck`, `legion`, `ben-urich` e `daredevil`, presentes em qualquer instalação;
 3. **os próprios apoios**, quando o domínio tiver.
 
 Exceção nomeada: o `iron-man` aciona uma instância nova de si mesmo, só para revisar plano,
