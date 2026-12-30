@@ -134,7 +134,7 @@
   },
   "deep-research-pro": {
     "repo": "gleitoncampos/deep-research-pro",
-    "caminho": ".",
+    "caminho": "skills/deep-research-pro",
     "licenca": "MIT"
   },
   "adversarial-analysis-pro": {
