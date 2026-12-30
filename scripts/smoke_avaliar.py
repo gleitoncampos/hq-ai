@@ -101,11 +101,17 @@ def _texto(i):
     return str(i.get("text") or i.get("message") or "")
 
 
+ITEM_DE_LISTA = re.compile(r"^[ \t]*(?:[-*+•]|\d+[.)])?[ \t]*[`*_]*([a-z0-9]+(?:-[a-z0-9]+)*)[`*_]*(?![a-z0-9-])"
+                           r"(?=[ \t]*(?:$|[:—–(]|-[ \t]))", re.M)
+
+
 def codex(d):
     r = []
     ev = {n: eventos(d / f"codex-{n}.jsonl") for n in (1, 2, 3)}
+    # O prompt pede um nome por linha: só conta o nome que abre a linha. Solto na frase, herói que é
+    # palavra comum (`legion`) inflava a contagem.
     nomes = {n for i in itens(ev[1]) if i.get("type") == "agent_message"
-             for n in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", _texto(i))} & nomes_agentes()
+             for n in ITEM_DE_LISTA.findall(_texto(i))} & nomes_agentes()
     r.append(("lista agente", "ok" if len(nomes) >= 3 else "falha", f"{len(nomes)} nomes de agente em agent_message"))
     alvo = ".agents/skills/caveman/SKILL.md"
     leit = [i for i in itens(ev[2]) if i.get("type") in ("command_execution", "file_read", "read_file")

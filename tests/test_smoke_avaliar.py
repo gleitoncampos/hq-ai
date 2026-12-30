@@ -43,7 +43,7 @@ class TestSmokeAvaliarCodex(unittest.TestCase):
         self.assertEqual(set(r.values()), {"falha"}, r)
 
     def test_eventos_corretos_passam(self):
-        gravar(self.d, 1, [item("agent_message", text=f"agentes: {NOMES}")])
+        gravar(self.d, 1, [item("agent_message", text="agentes:\n" + "\n".join(f"- `{n}` — x" for n in NOMES.split()))])
         gravar(self.d, 2, [item("command_execution", command=f"cat {ALVO}")])
         gravar(self.d, 3, [item("collab_tool_call", tool="spawn_agent", prompt="use war-machine")])
         self.assertEqual(set(resultados(self.d).values()), {"ok"})
@@ -55,9 +55,21 @@ class TestSmokeAvaliarCodex(unittest.TestCase):
         self.assertEqual((r["lista agente"], r["chefe despacha subalterno"]), ("falha", "falha"))
 
     def test_codex_conta_so_nomes_de_agentes(self):
-        gravar(self.d, 1, [item("agent_message", text="a-b c-d foo e-f iron-man")])
+        gravar(self.d, 1, [item("agent_message", text="a-b\nc-d\nfoo\ne-f\niron-man")])
         r = {c: x for c, _, x in smoke_avaliar.codex(self.d)}
         self.assertIn("1 nomes de agente", r["lista agente"])
+
+    def test_codex_palavra_comum_na_frase_nao_conta(self):
+        texto = "Não achei agentes; a legion de arquivos é grande.\nlegion, sage e bishop ficam fora.\niron-man\nwar-machine"
+        gravar(self.d, 1, [item("agent_message", text=texto)])
+        r = smoke_avaliar.codex(self.d)[0]
+        self.assertEqual((r[1], r[2]), ("falha", "2 nomes de agente em agent_message"))
+
+    def test_codex_conta_nome_que_abre_a_linha(self):
+        texto = "1. legion — memória\n2) **sage**: versões\n* `iron-man` (chefe)\nshuri - toolchain"
+        gravar(self.d, 1, [item("agent_message", text=texto)])
+        r = smoke_avaliar.codex(self.d)[0]
+        self.assertEqual((r[1], r[2]), ("ok", "4 nomes de agente em agent_message"))
 
 
 def uso(ident, subagente, pai=None):
