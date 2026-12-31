@@ -103,6 +103,31 @@ class TestAgentes(unittest.TestCase):
                 self.assertIn("Em `multiagent` pedido explicitamente, a falha vira bloqueio declarado.", corpo)
                 self.assertIn("ou bloqueio declarado, se `multiagent` foi pedido e não houve despacho", corpo)
 
+    def test_consumo_honesto_sem_somar_contexto_de_instancia(self):
+        # 2026-12-30: os dois somaram `subagent_tokens` (contexto da última chamada de cada instância)
+        # e reportaram 819 mil e 142 mil contra 5,53 milhões e 480 mil brutos medidos nos registros.
+        por_nome = {a.nome: a for a in self.agentes}
+        for nome in ("ben-urich", "daredevil"):
+            with self.subTest(nome=nome):
+                corpo = " ".join(por_nome[nome].corpo.split())
+                self.assertIn("- consumo: `tokens desconhecidos, medir pelo modok nos registros da sessão`", corpo)
+                self.assertIn("é o contexto da última chamada dela, não o gasto acumulado: nunca o some nem o "
+                              "reporte como consumo;", corpo)
+                self.assertNotIn("medido, estimado ou desconhecido, com o número quando houver", corpo)
+
+    def test_daredevil_retorno_sem_json_do_ledger(self):
+        corpo = " ".join({a.nome: a for a in self.agentes}["daredevil"].corpo.split())
+        self.assertIn("**Sem o JSON do ledger:** não monte nem devolva o bloco `json`", corpo)
+        self.assertIn("O relatório da skill, sem o bloco `json` do ledger,", corpo)
+        self.assertNotIn("Ledger e relatório saem na resposta", corpo)
+
+    def test_ben_urich_teto_de_instancias(self):
+        corpo = " ".join({a.nome: a for a in self.agentes}["ben-urich"].corpo.split())
+        self.assertIn("**Teto de instâncias:** `light`, 1; `standard`, 5 (2 pesquisadores de fio, verificador, "
+                      "redator e revisor final); `deep`, o que o orçamento aprovado escrever no pedido.", corpo)
+        self.assertIn("Lacuna que sobra no teto não abre instância nova", corpo)
+        self.assertIn("dentro do teto do procedimento", corpo)
+
     def test_chefes_despacham_pesquisa_adversarial(self):
         chefes = {a.nome for a in self.agentes if a.papel == "chefe"}
         for alvo in ("ben-urich", "daredevil"):
