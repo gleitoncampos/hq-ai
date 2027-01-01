@@ -51,7 +51,13 @@ def agente_md(a, dominios):
     fm.append(f"model: {MODELOS[a.nivel]}")
     if a.skills:
         fm.append(f"skills: {', '.join(a.skills)}")
-    return "---\n" + "\n".join(fm) + "\n---\n" + a.corpo
+    corpo = a.corpo
+    if "despacho" in a.capacidades and a.nome in a.despacha:
+        # O nome sem prefixo falha no Claude Code ("Agent type '<nome>' not found").
+        corpo += (f"\n## Id da instância de si no Claude Code\n"
+                  f"Despache a instância nova de você com `subagent_type: \"{plugin(dominios[a.nome])}:{a.nome}\"`; "
+                  f"o nome sem o prefixo do plugin falha.\n")
+    return "---\n" + "\n".join(fm) + "\n---\n" + corpo
 
 
 def _dono_da_skill(agentes, textos=None):

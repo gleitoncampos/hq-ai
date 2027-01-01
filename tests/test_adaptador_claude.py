@@ -53,6 +53,16 @@ class TestAdaptadorClaude(unittest.TestCase):
         fm = frontmatter(claude.agente_md(ag("heroi-a", capacidades=["despacho"], despacha=["heroi-b"]), dominios))
         self.assertEqual(fm["tools"], "Agent(stanlee-qualidade:heroi-b)")
 
+    def test_instancia_de_si_com_id_qualificado(self):
+        texto = claude.agente_md(ag("heroi-a", "nucleo", capacidades=["despacho"], despacha=["heroi-a"]),
+                                 {"heroi-a": "nucleo"})
+        self.assertIn('`subagent_type: "stanlee-nucleo:heroi-a"`', texto.split("---\n", 2)[2])
+
+    def test_sem_instancia_de_si_sem_id(self):
+        texto = claude.agente_md(ag("heroi-a", capacidades=["despacho"], despacha=["heroi-b"]),
+                                 {"heroi-a": "infra", "heroi-b": "dev"})
+        self.assertNotIn("subagent_type", texto)
+
     def test_despacho_nativo_sem_prefixo(self):
         fm = frontmatter(claude.agente_md(ag("heroi-a", capacidades=["despacho"], despacha=["general-purpose"]), {}))
         self.assertEqual(fm["tools"], "Agent(general-purpose)")
